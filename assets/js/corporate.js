@@ -145,8 +145,8 @@
       const market = RSCountries.COUNTRIES[code];
       const name = market['name_' + lang] || market.name;
       const marketContext = new URLSearchParams({ country: code, lang });
-      return '<a href="index.html?' + escape(marketContext) + '#contact"><span aria-hidden="true">' +
-        market.flag + '</span><strong>' + escape(name) + '</strong></a>';
+      return '<a href="index.html?' + escape(marketContext) + '#contact">' +
+        RSCountries.flagImg(market.flag) + '<strong>' + escape(name) + '</strong></a>';
     }).join('');
     pageSources.forEach(renderPublished);
   }

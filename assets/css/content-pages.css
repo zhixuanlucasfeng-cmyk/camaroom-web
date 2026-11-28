@@ -35,7 +35,8 @@ button,input,textarea,select{font:inherit}
 .main-nav{margin-left:auto;display:flex;align-items:center;gap:22px}
 .main-nav a{font-size:.92rem;font-weight:700;padding:26px 0 23px;border-bottom:3px solid transparent}
 .main-nav a:hover,.main-nav a[aria-current="page"]{color:var(--brand-blue);border-bottom-color:var(--brand-orange)}
-.country-link{background:var(--brand-orange);color:#fff!important;border:0!important;padding:10px 15px!important;border-radius:4px}
+.country-link{background:var(--brand-orange);color:#fff!important;border:0!important;padding:10px 15px!important;border-radius:4px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.flag{display:inline-block;width:20px;height:14px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.14);flex:none}
 .page-hero{background:linear-gradient(105deg,rgba(0,48,107,.96),rgba(0,69,152,.9)),url('https://www.restarsolar.com/data/watermark/20190422/5cbd3aa7d7b5b.jpg') center/cover;color:#fff}
 .page-hero .wrap{min-height:220px;display:flex;flex-direction:column;justify-content:center;padding-block:42px}
 .page-hero h1{margin:0;font-size:clamp(2.2rem,5vw,4.4rem);line-height:1;letter-spacing:-.03em}

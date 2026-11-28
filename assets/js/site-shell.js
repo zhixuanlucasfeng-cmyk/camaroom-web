@@ -183,10 +183,12 @@
       var country = countries.COUNTRIES[code];
       var other = language === 'fr' ? 'Autre pays' : language === 'ar' ? 'بلد آخر' : 'Other country';
       option.value = code;
-      option.textContent = country.flag + ' ' + (code === 'OTHER' ? other : country['name_' + language] || country.name);
+      option.textContent = code === 'OTHER' ? other : country['name_' + language] || country.name;
       option.selected = code === current;
       select.appendChild(option);
     });
+    var flag = document.getElementById('countryFlag');
+    if (flag) flag.src = countries.flagSrc(countries.COUNTRIES[current].flag);
     select.onchange = function () { navigateWith('country', select.value); };
     var contact = market.contacts[market.config_contact];
     var email = (market.emails || ['info@restarsolar.com'])[0];

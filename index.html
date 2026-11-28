@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="assets/css/site-shell.css?v=20261129-nav-2">
-<link rel="stylesheet" href="assets/css/corporate.css">
+<link rel="stylesheet" href="assets/css/corporate.css?v=20261129-flags">
 <link rel="preload" as="image" href="assets/video/poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://rest-solar-agent-cm.onrender.com" crossorigin>
 <link rel="preconnect" href="https://solar-agent.powvy.org" crossorigin>
@@ -36,7 +36,7 @@
 <meta name="twitter:title" content="Restar Solar — Reliable solar power across Africa">
 <meta name="twitter:description" content="Solar panels, batteries and inverters for homes, shops and businesses across Cameroon, Mali, Nigeria and Sudan.">
 <meta name="twitter:image" content="https://restarsolar.net/assets/video/poster.jpg">
-<link rel="stylesheet" href="assets/css/storefront.css?v=20261129-labels">
+<link rel="stylesheet" href="assets/css/storefront.css?v=20261129-flags">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -70,7 +70,7 @@
       </div>
     </div>
     <div class="util-right">
-      <select id="countrySel" class="nav-country" aria-label="Country"></select>
+      <span class="country-pick"><img id="countryFlag" class="flag" alt="" width="20" height="14"><select id="countrySel" class="nav-country" aria-label="Country"></select></span>
       <select id="languageSel" class="nav-language" aria-label="Language">
         <option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option>
       </select>
@@ -373,9 +373,9 @@
   <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
   <img id="lbImg" class="lb-img" alt="Certificate">
 </div>
-<script src="assets/js/countries.js"></script>
+<script src="assets/js/countries.js?v=20261129-flags"></script>
 <script src="assets/js/french.js?v=20261129-nav"></script>
-<script src="assets/js/site-shell.js?v=20261129-nav"></script>
+<script src="assets/js/site-shell.js?v=20261129-flags"></script>
 <script src="assets/data/products.js"></script>
 <script src="assets/js/catalog.js?v=20261129-labels"></script>
 <script>
@@ -446,7 +446,7 @@ const I18N = {
     "nav.certs":"Certificates","qnav.certs":"Certificates","nav.factory":"Factory",
     "certs.eyebrow":"Trust","certs.title":"Certified quality","certs.sub":"Our products and factory are certified to international standards — ISO 9001, TÜV SÜD, CQC, and CE. Tap a certificate to enlarge.",
     "nav.download":"Download","nav.projects":"Projects","nav.news":"News","nav.faq":"FAQ",
-    "country.banner":"Showing contacts and ordering for {country}.","country.change":"Change","country.otherOption":"🌍 Other country","meta.title":"Restar Solar — Reliable solar power for {country}","meta.desc":"Restar Solar supplies and installs solar panels, batteries, and inverters for homes, shops, and businesses across {country}.",
+    "country.banner":"Showing contacts and ordering for {country}.","country.change":"Change","country.otherOption":"Other country","meta.title":"Restar Solar — Reliable solar power for {country}","meta.desc":"Restar Solar supplies and installs solar panels, batteries, and inverters for homes, shops, and businesses across {country}.",
     "country.contactsFor":"for {country}","country.deliverTo":"Delivery country: {country}",
     "country.connecting":"Connecting you to the {country} team…",
     "country.switchWarn":"Switching to {country} will empty your cart ({n} items). Continue?",
@@ -479,7 +479,7 @@ const I18N = {
     "nav.certs":"Certificats","qnav.certs":"Certificats","nav.factory":"Usine",
     "certs.eyebrow":"Confiance","certs.title":"Qualité certifiée","certs.sub":"Nos produits et notre usine sont certifiés aux normes internationales — ISO 9001, TÜV SÜD, CQC et CE. Touchez un certificat pour l'agrandir.",
     "nav.download":"Télécharger","nav.projects":"Projets","nav.news":"Actualités","nav.faq":"FAQ",
-    "country.banner":"Contacts et commande affichés pour {country}.","country.change":"Changer","country.otherOption":"🌍 Autre pays","meta.title":"Restar Solar — Énergie solaire fiable {inCountry}","meta.desc":"Restar Solar fournit et installe panneaux solaires, batteries et onduleurs pour les maisons, boutiques et entreprises {ofCountry}.",
+    "country.banner":"Contacts et commande affichés pour {country}.","country.change":"Changer","country.otherOption":"Autre pays","meta.title":"Restar Solar — Énergie solaire fiable {inCountry}","meta.desc":"Restar Solar fournit et installe panneaux solaires, batteries et onduleurs pour les maisons, boutiques et entreprises {ofCountry}.",
     "country.contactsFor":"pour {country}","country.deliverTo":"Pays de livraison : {country}",
     "country.connecting":"Mise en relation avec l'équipe {country}…",
     "country.switchWarn":"Passer à {country} videra votre panier ({n} articles). Continuer ?",
@@ -512,7 +512,7 @@ const I18N = {
     "nav.certs":"الشهادات","qnav.certs":"الشهادات","nav.factory":"المصنع",
     "certs.eyebrow":"الثقة","certs.title":"جودة معتمدة","certs.sub":"منتجاتنا ومصنعنا معتمدون وفق المعايير الدولية — ISO 9001 وTÜV SÜD وCQC وCE. اضغط على شهادة لتكبيرها.",
     "nav.download":"تحميل","nav.projects":"المشاريع","nav.news":"الأخبار","nav.faq":"الأسئلة الشائعة",
-    "country.banner":"يتم عرض بيانات التواصل والطلب لـ {country}.","country.change":"تغيير","country.otherOption":"🌍 دول أخرى","meta.title":"ريستار سولار — طاقة شمسية موثوقة لـ {country}","meta.desc":"توفّر ريستار سولار وتركّب الألواح الشمسية والبطاريات والعواكس للمنازل والمحلات والشركات في {country}.",
+    "country.banner":"يتم عرض بيانات التواصل والطلب لـ {country}.","country.change":"تغيير","country.otherOption":"دول أخرى","meta.title":"ريستار سولار — طاقة شمسية موثوقة لـ {country}","meta.desc":"توفّر ريستار سولار وتركّب الألواح الشمسية والبطاريات والعواكس للمنازل والمحلات والشركات في {country}.",
     "country.contactsFor":"لـ {country}","country.deliverTo":"بلد التسليم: {country}",
     "country.connecting":"جارٍ توصيلك بفريق {country}…",
     "country.switchWarn":"التبديل إلى {country} سيفرّغ سلتك ({n} من المنتجات). هل تريد المتابعة؟",
@@ -841,7 +841,7 @@ const WA_PATH = '<path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.
 const esc = v => String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
 function countryOptionLabel(c){
-  return c.option_key ? t(c.option_key) : c.flag + " " + (lang==="fr"?c.name_fr:lang==="ar"?c.name_ar:c.name);
+  return c.option_key ? t(c.option_key) : (lang==="fr"?c.name_fr:lang==="ar"?c.name_ar:c.name);
 }
 
 function renderCountryContacts(country){
@@ -849,7 +849,7 @@ function renderCountryContacts(country){
           <div class="row">
             <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor">${WA_PATH}</svg></div>
             <div>
-              <div class="lbl">${esc(c.name)} · ${c.flag} ${esc(c.label)}</div>
+              <div class="lbl">${esc(c.name)} · ${RSCountries.flagImg(c.flag)} ${esc(c.label)}</div>
               <a class="val" href="https://wa.me/${esc(c.phone)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(c.phone_display)}</a>
               ${c.secondary_display ? `<div class="val" style="font-weight:400;font-size:13px;color:var(--muted-2)">${esc(c.secondary_display)}</div>` : ""}
             </div>
@@ -872,6 +872,7 @@ function renderCountrySelect(){
   sel.innerHTML = RSCountries.ORDER.map(code =>
     `<option value="${code}">${esc(countryOptionLabel(RSCountries.COUNTRIES[code]))}</option>`).join("");
   sel.value = COUNTRY;
+  document.getElementById("countryFlag").src = RSCountries.flagSrc(RSCountries.COUNTRIES[COUNTRY].flag);
 }
 
 function updateCartToggle(){
@@ -1385,6 +1386,6 @@ if (new URLSearchParams(location.search).get('cart') === 'open') {
   });
 }
 </script>
-<script defer src="assets/js/corporate.js?v=20261129-nav"></script>
+<script defer src="assets/js/corporate.js?v=20261129-flags"></script>
 </body>
 </html>

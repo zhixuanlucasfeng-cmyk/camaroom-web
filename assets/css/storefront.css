@@ -383,3 +383,8 @@ img{max-width:100%;display:block}
 .card-art{background:#fff;border-bottom:1px solid var(--line)}
 .card-art::after,.card-art .sheen{display:none}
 .cat-tag{color:var(--navy)}
+/* Country switcher shows a real flag image; flag emoji render as letters on Windows. */
+.flag{display:inline-block;inline-size:20px;block-size:14px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.14);vertical-align:-2px;flex:none}
+.country-pick{position:relative;display:inline-flex;align-items:center;min-inline-size:0}
+.country-pick .flag{position:absolute;inset-inline-start:7px;pointer-events:none;inline-size:18px;block-size:12px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.util-bar .country-pick .nav-country{padding-inline-start:31px}

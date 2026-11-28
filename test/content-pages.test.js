@@ -104,7 +104,7 @@ function productPage(fetch, country = 'NG') {
   const search = {value:'', previousElementSibling:{textContent:''}, addEventListener(type, callback) { this.input = callback; }};
   const count = {textContent:''};
   const notice = { textContent: '', hidden: true };
-  const countryLabel = { textContent: '' };
+  const countryLabel = { innerHTML: '' };
   const socialWhatsapp = {
     href: 'index.html#contact',
     getAttribute(name) { return name === 'href' ? this.href : null; },
@@ -132,6 +132,7 @@ function productPage(fetch, country = 'NG') {
     },
     resolveCountrySync: () => ({ code: country }),
     normalize: code => code === 'NG' || code === 'CM' ? code : null,
+    flagImg: require('../assets/js/countries.js').flagImg,
   };
   const window = { location, RSCountries: countries, RSCatalog: Catalog, fetch,
     RSSite: { preference: null, update() {}, translate() {}, text: value => value },
@@ -252,14 +253,14 @@ test('popstate refreshes country label, local links, WhatsApp, and catalog toget
     ...remoteRow, country: new URL(url).searchParams.get('country'), name: new URL(url).searchParams.get('country') + ' item',
   }] }));
   await settle();
-  assert.equal(page.countryLabel.textContent, '🇳🇬 Nigeria');
+  assert.match(page.countryLabel.innerHTML, /^<img class="flag" src="assets\/flags\/ng\.svg"[^>]*> Nigeria$/);
   assert.equal(page.homeLink.href, '/index.html?source=nav&country=NG#products');
   assert.equal(page.socialWhatsapp.href, 'https://wa.me/234111');
 
   page.location.search = '?country=CM';
   page.window.popstate();
   await settle();
-  assert.equal(page.countryLabel.textContent, '🇨🇲 Cameroon');
+  assert.match(page.countryLabel.innerHTML, /^<img class="flag" src="assets\/flags\/cm\.svg"[^>]*> Cameroon$/);
   assert.equal(page.homeLink.href, '/index.html?source=nav&country=CM#products');
   assert.equal(page.socialWhatsapp.href, 'https://wa.me/237222');
   assert.match(page.grid.innerHTML, /CM item/);

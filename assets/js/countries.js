@@ -284,7 +284,23 @@
     return { load: load };
   }
 
+  // Flag emoji render as two letters on Windows, so pages show an SVG instead.
+  // A regional-indicator pair maps to its ISO code (🇨🇲 -> cm); anything else is the globe.
+  function flagSrc(emoji) {
+    var points = Array.from(String(emoji || ''), function (ch) { return ch.codePointAt(0) - 0x1F1E6; });
+    var iso = points.length === 2 && points.every(function (p) { return p >= 0 && p < 26; })
+      ? points.map(function (p) { return String.fromCharCode(97 + p); }).join('')
+      : 'other';
+    return 'assets/flags/' + iso + '.svg';
+  }
+
+  function flagImg(emoji) {
+    return '<img class="flag" src="' + flagSrc(emoji) + '" alt="" width="20" height="14">';
+  }
+
   var API = {
+    flagSrc: flagSrc,
+    flagImg: flagImg,
     COUNTRIES: COUNTRIES,
     ORDER: ORDER,
     STORAGE_KEY: STORAGE_KEY,

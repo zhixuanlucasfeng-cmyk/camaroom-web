@@ -50,7 +50,7 @@
         if (link.closest('.top-contact')) link.textContent = country.emails[0];
       });
     }
-    if (countryLabel && country) countryLabel.textContent = country.flag + ' ' + (country['name_' + language] || country.name);
+    if (countryLabel && country) countryLabel.innerHTML = countries.flagImg(country.flag) + ' ' + safe(country['name_' + language] || country.name);
     if (socialWhatsapp && country) {
       var contact = country.contacts[country.order_contact] || country.contacts[0];
       if (contact && contact.phone) socialWhatsapp.href = 'https://wa.me/' + contact.phone;
@@ -261,7 +261,7 @@
     var status = document.getElementById('quote-status');
     countrySelect.innerHTML = countries.ORDER.map(function (code) {
       var option = countries.COUNTRIES[code];
-      return '<option value="' + code + '"' + (code === countryCode ? ' selected' : '') + '>' + safe(option.flag + ' ' + (option['name_' + language] || option.name)) + '</option>';
+      return '<option value="' + code + '"' + (code === countryCode ? ' selected' : '') + '>' + safe(option['name_' + language] || option.name) + '</option>';
     }).join('');
 
     quoteForm.addEventListener('submit', async function (event) {

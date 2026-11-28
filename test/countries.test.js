@@ -89,6 +89,19 @@ test('every country has a flag, a name, a default language and a contact', () =>
   }
 });
 
+test('every country and contact flag resolves to a flag image that exists', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  assert.equal(C.flagSrc('🇨🇲'), 'assets/flags/cm.svg');
+  assert.equal(C.flagSrc('🌍'), 'assets/flags/other.svg');
+  for (const code of C.ORDER) {
+    const c = C.COUNTRIES[code];
+    for (const flag of [c.flag, ...c.contacts.map(k => k.flag).filter(Boolean)]) {
+      assert.ok(fs.existsSync(path.join(__dirname, '..', C.flagSrc(flag))), `${code}: ${C.flagSrc(flag)} exists`);
+    }
+  }
+});
+
 test('a country that can take online orders has a currency', () => {
   for (const code of C.ORDER) {
     const c = C.COUNTRIES[code];
