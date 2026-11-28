@@ -126,30 +126,27 @@ img{max-width:100%;display:block}
 .lang button.on{background:var(--sun);opacity:1;color:#241500}
 .burger{display:none;background:transparent;border:0;cursor:pointer;padding:6px}
 .burger span{display:block;width:24px;height:2px;background:var(--navy);margin:5px 0;transition:.25s}
-.hero{position:relative;color:#fff;overflow:hidden;isolation:isolate}
-.hero-sky{position:absolute;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(70% 55% at 80% 16%,rgba(255,150,0,.20),transparent 60%),radial-gradient(90% 70% at 18% 10%,rgba(0,69,152,.35),transparent 60%);animation:dawn 2.6s ease-out both}
-@keyframes dawn{0%{filter:brightness(.4) saturate(.6)}100%{filter:brightness(1) saturate(1)}}
-.hero-motes{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.mote{position:absolute;border-radius:50%;opacity:0;background:radial-gradient(circle,#FFE7AC,rgba(255,201,110,.3) 45%,transparent 70%);filter:blur(.4px);will-change:transform,opacity;animation:moteFloat linear infinite}
-@keyframes moteFloat{0%{opacity:0;transform:translateY(24px) scale(.5)}12%{opacity:.85}88%{opacity:.7}100%{opacity:0;transform:translateY(-150px) scale(1.1)}}
-.hero-grid{position:absolute;inset:0;z-index:-2;opacity:.4;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+/* The background video plays at full strength on a navy ground; one scrim on the text side
+   carries contrast. No decorative layers on top of the footage. */
+.hero{position:relative;color:#fff;overflow:hidden;isolation:isolate;background:var(--navy-deep)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;background:linear-gradient(90deg,rgba(0,32,72,.74) 0%,rgba(0,32,72,.5) 50%,rgba(0,32,72,.08) 100%)}
+@media(max-width:720px){.hero::before{background:linear-gradient(180deg,rgba(0,32,72,.3) 0%,rgba(0,32,72,.58) 40%,rgba(0,32,72,.82) 100%)}}
 .hero-inner{padding:clamp(80px,13vw,150px) 0 clamp(64px,9vw,104px);max-width:780px}
 .hero h1{font-size:clamp(44px,7.5vw,84px);line-height:1;letter-spacing:-.03em;font-weight:600}
-.hero h1 .accent{background:linear-gradient(100deg,#fff 6%,var(--sun-light) 40%,var(--sky) 72%,var(--navy) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .sub-lead{max-width:56ch}
+.hero h1 .accent{color:var(--sun-light)}
+.hero .sub-lead{max-width:56ch;color:rgba(255,255,255,.88)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.hero-trust{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:54px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:54px;padding-top:26px;border-top:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.82);font-size:14px}
 .hero-trust>div{display:inline-flex;align-items:center;gap:10px}
 .hero-trust svg{width:18px;height:18px;color:var(--sun)}
 .horizon{height:4px;background:linear-gradient(90deg,var(--navy),var(--steel),var(--sun),var(--ember))}
-.hero .eyebrow,.hero h1 .accent,.hero h1>span:first-child,.hero .sub-lead,.hero-cta,.hero-trust{animation:titleUp 1s cubic-bezier(.2,.7,.2,1) both}
-.hero .eyebrow{animation-delay:.5s}
-.hero h1>span:first-child{animation-delay:.65s}
-.hero h1 .accent{animation-delay:.85s}
-.hero .sub-lead{animation-delay:1.05s}
-.hero-cta{animation-delay:1.25s}
-.hero-trust{animation-delay:1.45s}
-@keyframes titleUp{0%{opacity:0;transform:translateY(26px);filter:blur(10px)}100%{opacity:1;transform:none;filter:blur(0)}}
+/* One short entrance: the text is legible within half a second, never blurred. */
+.hero h1,.hero .sub-lead,.hero-cta,.hero-trust{animation:titleUp .6s cubic-bezier(.16,1,.3,1) both}
+.hero .sub-lead{animation-delay:.08s}
+.hero-cta{animation-delay:.16s}
+.hero-trust{animation-delay:.24s}
+@keyframes titleUp{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero .sub-lead,.hero-cta,.hero-trust{animation:none}}
 .quick-nav{margin-top:-34px;position:relative;z-index:5;background:var(--bg)}
 .quick-nav .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .qcard{display:flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;color:var(--text);font-weight:500;font-size:14.5px;transition:transform .2s ease,border-color .2s ease,color .2s ease,background .2s ease}
@@ -196,9 +193,6 @@ img{max-width:100%;display:block}
 .about{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .about-copy p{color:var(--muted);margin-top:18px}
 .about-panel{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:radial-gradient(120% 120% at 70% 10%,rgba(247,168,27,.2),transparent 55%),rgba(255,255,255,.03)}
-.about-panel .cells{position:absolute;inset:0;opacity:.55;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:40px 40px}
-.about-panel .sun2{position:absolute;right:14%;top:16%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE6A8,var(--sun) 60%,var(--ember));box-shadow:0 0 70px 6px rgba(247,168,27,.5);animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
 .form,.contact-direct{border-radius:var(--r);padding:28px;min-width:0;overflow-wrap:anywhere}
 .form-ok{display:none;background:#EAF7EF;border:1px solid #B7E4C7;color:#1E7A3C;padding:11px 14px;border-radius:6px;font-size:14px;margin-bottom:16px}
@@ -310,8 +304,7 @@ img{max-width:100%;display:block}
 .lb-img{position:relative;z-index:1;max-width:min(92vw,820px);max-height:88vh;border-radius:10px;box-shadow:0 30px 80px -20px rgba(0,0,0,.9);background:#fff}
 .lb-close{position:absolute;top:18px;right:22px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .lb-close:hover{background:rgba(0,0,0,.75)}
-#about .about-panel{background-image:linear-gradient(180deg,rgba(9,6,15,.1),rgba(9,6,15,.45)),url('assets/farm/farm3.jpg');background-size:cover;background-position:center}
-#about .about-panel .cells{opacity:.25}
+#about .about-panel{background-image:url('assets/farm/farm4.jpg');background-size:cover;background-position:center}
 .modal-thumbs{display:none;gap:8px;flex-wrap:wrap;padding:12px 16px;background:rgba(0,0,0,.28);border-bottom:1px solid var(--line)}
 .modal-thumbs .mthumb{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:8px;cursor:pointer;border:2px solid transparent;opacity:.7;transition:opacity .15s,border-color .15s;padding:3px}
 .modal-thumbs .mthumb:hover,.modal-thumbs .mthumb.on{opacity:1;border-color:var(--sun)}
@@ -437,12 +430,14 @@ img{max-width:100%;display:block}
   </div>
 </header>
 <section class="hero" id="top">
-  <video id="heroVideo" autoplay muted loop playsinline preload="metadata" fetchpriority="low" poster="assets/video/poster.jpg" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-4;opacity:0.55;pointer-events:none;">
-    <source data-src="assets/video/hero-optimized.mp4" type="video/mp4">
+  <video id="heroVideo" autoplay muted loop playsinline preload="metadata" fetchpriority="low" poster="assets/video/poster.jpg" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-4;pointer-events:none;">
+    <source data-src="assets/video/hero-1280.mp4" data-src-portrait="assets/video/hero-mobile.mp4" type="video/mp4">
   </video>
   <script>
   /* Start the original footage immediately, independently of other assets.
-     Honor explicit accessibility/data-saving preferences, not estimated speed. */
+     Honor explicit accessibility/data-saving preferences, not estimated speed.
+     Phones get the centre strip of the same 720p footage: the pixels a portrait
+     screen shows anyway, at a third less data than the full frame. */
   (function () {
     var source = document.querySelector('#heroVideo source[data-src]');
     if (!source) return;
@@ -451,17 +446,14 @@ img{max-width:100%;display:block}
     var net = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
     var wantsLessData = net.saveData === true;
     if (wantsLessMotion || wantsLessData) return;
-    source.src = source.getAttribute('data-src');
+    var portrait = window.matchMedia && window.matchMedia('(max-aspect-ratio: 3/4)').matches;
+    source.src = (portrait && source.getAttribute('data-src-portrait')) || source.getAttribute('data-src');
     source.parentNode.load();
     var playback = source.parentNode.play();
     if (playback) playback.catch(function () {});
   })();
   </script>
-  <div class="hero-sky" data-depth="6" aria-hidden="true"></div>
-  <div class="hero-motes" id="heroMotes" data-depth="30" aria-hidden="true"></div>
-  <div class="hero-grid"></div>
   <div class="wrap hero-inner">
-    <span class="eyebrow" data-i18n="hero.eyebrow">Solar energy · Cameroon</span>
     <h1><span data-i18n="hero.title1">Power that</span> <span class="accent" data-i18n="hero.title2">stays on.</span></h1>
     <p class="sub-lead" data-i18n="hero.sub">Restar Solar supplies and installs solar panels, batteries, and inverters built for Cameroon's homes, shops, and businesses — with sizing help, delivery, and after-sales support.</p>
     <div class="hero-cta">
@@ -540,7 +532,7 @@ img{max-width:100%;display:block}
       <p data-i18n="about.body1">Restar Solar helps homes and businesses across Cameroon stay powered when the grid can't. We supply and install solar panels, lithium and tubular batteries, inverters, charge controllers, and complete off-grid kits — choosing equipment that holds up to heat, dust, and daily use.</p>
       <p data-i18n="about.body2">Whether you need backup for a few lights and a fridge or a full system for a shop or borehole, we size it to your real needs, deliver it, and stay reachable afterwards.</p>
     </div>
-    <div class="about-panel reveal" aria-hidden="true"><div class="cells"></div><div class="sun2"></div></div>
+    <div class="about-panel reveal" role="img" aria-label="Ground-mounted solar array on farmland"></div>
   </div>
 </section>
 <section class="section section--mist" id="contact">
@@ -1338,23 +1330,6 @@ observeReveals();
     const onScroll = ()=>{const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; prog.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";};
     addEventListener("scroll", onScroll, {passive:true}); addEventListener("resize", onScroll); onScroll();
   }
-  if(reduce) return;
-  const box = document.getElementById("heroMotes");
-  if(box){
-    const N = innerWidth < 640 ? 16 : 30; let html = "";
-    for(let i=0;i<N;i++){
-      const s=(Math.random()*3+1.5).toFixed(1); const left=(Math.random()*100).toFixed(2);
-      const dur=(Math.random()*9+7).toFixed(1); const delay=(-Math.random()*16).toFixed(1); const top=(Math.random()*100).toFixed(1);
-      html += `<span class="mote" style="left:${left}%;top:${top}%;width:${s}px;height:${s}px;animation-duration:${dur}s;animation-delay:${delay}s"></span>`;
-    }
-    box.innerHTML = html;
-  }
-  const layers = [...document.querySelectorAll("#top [data-depth]")];
-  let mx=0,my=0,sy=0,raf=null;
-  const apply=()=>{raf=null;for(const el of layers){const d=+el.dataset.depth;const px=mx*d*0.55;const py=my*d*0.55+sy*(d*0.04);el.style.translate=px.toFixed(1)+"px "+py.toFixed(1)+"px";}};
-  const schedule=()=>{ if(!raf) raf=requestAnimationFrame(apply); };
-  addEventListener("pointermove", e=>{ if(e.pointerType==="touch") return; mx=(e.clientX/innerWidth-0.5)*2; my=(e.clientY/innerHeight-0.5)*2; schedule(); }, {passive:true});
-  addEventListener("scroll", ()=>{ if(window.scrollY<innerHeight){ sy=window.scrollY; schedule(); } }, {passive:true});
 })();
 </script>
 <!-- AI Customer Service Widget -->
