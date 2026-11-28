@@ -1,0 +1,18 @@
+/* The product page uses the same shell, widths and card styles as index.html. */
+.catalog-page .wrap{width:auto}
+.catalog-page .page-hero{background:var(--ice);color:var(--text);border-bottom:1px solid var(--line)}
+.catalog-page .page-hero .wrap{min-height:0;padding-block:clamp(36px,6vw,72px)}
+.catalog-page .page-hero h1{margin-top:14px}
+.catalog-page .section{background:var(--bg-2)}
+.catalog-page .section-head h2{color:var(--text)}
+.catalog-page .section-head + p{margin-bottom:16px}
+.catalog-page .section-head + p .btn{white-space:normal}
+.catalog-page .filters{margin-block:20px 10px}
+.catalog-page .filters .chip{white-space:normal;min-height:44px}
+.catalog-page .filters .chip:hover:not(.on){color:var(--navy);border-color:var(--navy)}
+.catalog-page .product-card{transition:transform .25s ease,border-color .25s ease}
+.catalog-page .product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.catalog-page .product-card .card-photo{padding:16px;border:0;aspect-ratio:auto}
+.catalog-page .product-card .card-body{gap:8px}
+.catalog-page .product-card .stock-status{margin:0}
+@media(prefers-reduced-motion:reduce){.catalog-page .product-card{transition:none}.catalog-page .product-card:hover,.catalog-page .product-card:hover .card-photo{transform:none}}

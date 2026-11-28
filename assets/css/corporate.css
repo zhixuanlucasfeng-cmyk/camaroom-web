@@ -1,0 +1,31 @@
+.corporate-section .h-lead{margin-bottom:24px}
+.corporate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.corporate-card{display:flex;min-width:0;flex-direction:column;background:#fff;border:1px solid #dce3eb;color:#173658;text-decoration:none}
+.corporate-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.corporate-card h3{font-size:1.13rem;line-height:1.4;margin:0;color:#12365c;overflow-wrap:anywhere}
+.corporate-card p{margin:0;color:#48576a;font-size:.93rem}
+.corporate-card .date{font-size:.82rem;color:#5c6270}
+.corporate-card .content-card-body{display:grid;gap:9px;padding:18px}
+.corporate-card .action,.corporate-more{color:#004598;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.corporate-more{display:inline-flex;align-items:center;min-height:44px;margin-top:18px}
+.btn.corporate-more{color:#fff;text-decoration:none}
+.solution-card img{object-fit:contain;background:#f7f9fb;padding:14px}
+.solution-card h3{padding:16px 18px}
+.solution-card:hover,.market-grid a:hover{border-color:#004598}
+.corporate-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.corporate-actions [hidden]{display:none}
+.market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.market-grid a{display:flex;align-items:center;gap:10px;padding:16px;background:white;border:1px solid #dce3eb;color:#12365c;text-decoration:none}
+.market-grid span{font-size:1.4rem}
+.solution-detail-list{padding-block:20px 48px}
+.solution-detail{scroll-margin-block-start:150px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:30px;align-items:center;padding-block:26px;border-bottom:1px solid #dce3eb}
+.solution-detail img{width:100%;height:210px;object-fit:contain;background:#f7f9fb;padding:12px}
+.solution-detail h2{color:#004598;margin:0}
+.solution-detail .corporate-more{margin-top:0}
+.support-menu{position:relative;color:var(--text)}
+.support-menu summary{cursor:pointer;padding:10px 0;white-space:nowrap;font-size:14px}
+.support-menu div{position:absolute;z-index:3;inset-inline-start:0;min-width:145px;background:#fff;border:1px solid #dce3eb;padding:8px}
+.support-menu a{display:block}
+@media(max-width:980px){.corporate-grid,.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.support-menu div{position:static}.solution-detail{grid-template-columns:1fr;gap:16px}}
+@media(max-width:560px){.corporate-grid{grid-template-columns:1fr}.market-grid a{padding:10px}}

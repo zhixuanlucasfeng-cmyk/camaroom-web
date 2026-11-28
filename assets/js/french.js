@@ -1,5 +1,7 @@
 // French translations of the existing site copy; model names and source PDFs stay unchanged.
 window.RS_FRENCH = {
+  'Cart':'Panier','About':'À propos','Catalogue':'Catalogue','Certificates':'Certificats','Explore':'Explorer','Follow us':'Suivez-nous',
+  '© 2026 Restar Solar. All rights reserved.':'© 2026 Restar Solar. Tous droits réservés.',
   'Talk to a person':'Parler à un conseiller','Ask about products, prices…':'Votre question sur nos produits…','Send':'Envoyer',
   'Home':'Accueil','Products':'Produits','Projects':'Projets','Download':'Télécharger','News':'Actualités','FAQ':'FAQ','Contact Us':'Contactez-nous','Country':'Pays','Menu':'Menu',
   'Main navigation':'Navigation principale','Restar Solar home':'Accueil Restar Solar','Social media':'Réseaux sociaux','Email':'E-mail',
@@ -19,6 +21,7 @@ window.RS_FRENCH = {
   'Add: K-Boat,Dome,in the Greate Accra Region of the Republic of Ghana':'Adresse : K-Boat, Dome, région du Grand Accra, République du Ghana',
   'Freezer Refrigerator (2)':'Réfrigérateur-congélateur (2)','Freezer Refrigerator (1)':'Réfrigérateur-congélateur (1)','Freezer Refrigerator':'Réfrigérateur-congélateur','HH3.6KS 6KS All-in-one System':'Système tout-en-un HH3.6KS 6KS','Residential ESS 10KW（Europe）':'ESS résidentiel 10 kW (Europe)','RT-ESSA Series Outdoor Cabinet Energy Storage System':'Système de stockage d’énergie en armoire extérieure, série RT-ESSA',
   'Sep. 04, 2026':'4 septembre 2026','Jul. 10, 2026':'10 juillet 2026','May. 21, 2026':'21 mai 2026','Nov. 04, 2025':'4 novembre 2025','Oct. 23, 2025':'23 octobre 2025',
+  'Open full catalogue with cart':'Ouvrir le catalogue complet avec panier',
   'Focusing on the Middle East Market | Restar Solar Showcases at Middle East Energy 2026':'Cap sur le marché du Moyen-Orient : Restar Solar au salon Middle East Energy 2026',
   'Restar Shines at Solar & Storage Live Vietnam 2026, Expanding in Southeast Asia':'Restar se distingue au salon Solar & Storage Live Vietnam 2026 et renforce sa présence en Asie du Sud-Est',
   'Successful Conclusion | Solar & Storage Live Philippines':'Clôture réussie du salon Solar & Storage Live Philippines',

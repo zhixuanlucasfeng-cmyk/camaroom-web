@@ -8,7 +8,7 @@ const Catalog = require('../assets/js/catalog.js');
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
-const PAGES = ['products.html', 'projects.html', 'news.html', 'downloads.html', 'faq.html', 'contact.html'];
+const PAGES = ['products.html', 'solutions.html', 'projects.html', 'news.html', 'downloads.html', 'faq.html', 'contact.html'];
 
 test('the official content areas have separate responsive pages', () => {
   for (const page of PAGES) {
@@ -16,8 +16,8 @@ test('the official content areas have separate responsive pages', () => {
     const html = read(page);
     assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1\.0">/, page);
     assert.match(html, /assets\/css\/content-pages\.css/, page);
-    assert.match(html, /class="site-header"/, page);
-    assert.match(html, /class="site-footer"/, page);
+    assert.match(html, /class="header"/, page);
+    assert.match(html, /class="footer"/, page);
   }
 });
 
@@ -72,7 +72,7 @@ test('contact page includes the official office list and a country-routed quote 
   assert.match(html, /id="quote-form"/);
   assert.match(html, /assets\/js\/countries\.js/);
   assert.match(html, /assets\/js\/content-pages\.js/);
-  assert.match(html, /id="social-whatsapp"/);
+  assert.match(html, /id="utilWaSocial"/);
   assert.match(script, /socialWhatsapp\.href = 'https:\/\/wa\.me\/'/);
 });
 
@@ -85,6 +85,7 @@ test('products page loads the shared catalog before its page script and keeps of
   assert.deepEqual(scripts, [
     'assets/js/countries.js',
     'assets/js/french.js',
+    'assets/js/cart-checkout.js',
     'assets/js/site-shell.js',
     'assets/data/products.js',
     'assets/js/catalog.js',
@@ -100,6 +101,8 @@ const remoteRow = {
 
 function productPage(fetch, country = 'NG') {
   const grid = { innerHTML: '' };
+  const search = {value:'', previousElementSibling:{textContent:''}, addEventListener(type, callback) { this.input = callback; }};
+  const count = {textContent:''};
   const notice = { textContent: '', hidden: true };
   const countryLabel = { textContent: '' };
   const socialWhatsapp = {
@@ -115,7 +118,7 @@ function productPage(fetch, country = 'NG') {
     addEventListener(type, callback) { if (type === 'click') this.click = callback; },
     querySelectorAll() { return []; },
   };
-  const nodes = { 'product-grid': grid, 'product-filters': filters, 'catalog-notice': notice, 'social-whatsapp': socialWhatsapp };
+  const nodes = { 'product-search': search, 'product-count': count, 'product-grid': grid, 'product-filters': filters, 'catalog-notice': notice, 'social-whatsapp': socialWhatsapp };
   const document = {
     querySelector(selector) { return selector === '[data-country-label]' ? countryLabel : selector.startsWith('#') ? nodes[selector.slice(1)] : null; },
     querySelectorAll(selector) { return selector === 'a[data-local-link]' ? [homeLink, socialWhatsapp] : []; },
@@ -138,8 +141,23 @@ function productPage(fetch, country = 'NG') {
     window,
   };
   vm.runInNewContext(read('assets/js/content-pages.js'), context);
-  return { grid, notice, filters, location, window, countryLabel, socialWhatsapp, homeLink };
+  return { grid, search, count, notice, filters, location, window, countryLabel, socialWhatsapp, homeLink };
 }
+
+test('search filters model and specifications and restores the catalogue when cleared', async () => {
+  const page = productPage(async () => ({ok:true,json:async()=>[remoteRow]}));
+  await settle();
+  page.search.value = 'ng-12'; page.search.input();
+  assert.equal(page.count.textContent, '1 products');
+  page.search.value = 'does-not-exist'; page.search.input();
+  assert.equal(page.count.textContent, '0 products');
+  assert.match(page.grid.innerHTML, /No matching products/);
+  page.search.value = ''; page.search.input();
+  assert.equal(page.count.textContent, '1 products');
+  assert.match(page.grid.innerHTML, /wa.me\/234111\?text=/);
+  assert.match(page.grid.innerHTML, /NG-12/);
+  assert.doesNotMatch(page.grid.innerHTML, /href="index.html/);
+});
 
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
@@ -151,7 +169,7 @@ test('products page loads current country and renders live price, stock, and esc
   });
   assert.match(page.grid.innerHTML, /Loading products/);
   await settle();
-  assert.deepEqual(urls, ['https://rest-solar-agent-cm.onrender.com/api/products?country=NG']);
+  assert.deepEqual(urls, ['https://solar-agent.powvy.org/api/products?country=NG']);
   assert.match(page.grid.innerHTML, /&lt;Panel &amp; Battery&gt;/);
   assert.match(page.grid.innerHTML, /850[\s\u202f]000[^<]*NGN/);
   assert.match(page.grid.innerHTML, /Available/);
@@ -172,7 +190,7 @@ test('catalog failure shows bundled products with a nonblocking notice', async (
   const page = productPage(async () => { throw new Error('network'); });
   await settle();
   assert.match(page.grid.innerHTML, /Bundled panel/);
-  assert.match(page.grid.innerHTML, /Request a quote/);
+  assert.match(page.grid.innerHTML, /Price on request/);
   assert.doesNotMatch(page.grid.innerHTML, /stock-status/);
   assert.equal(page.notice.hidden, false);
   assert.match(page.notice.textContent, /catalog.*unavailable/i);
@@ -186,9 +204,9 @@ test('zero stock is out of stock and filters still work after the async load', a
   ] }));
   await settle();
   assert.match(page.grid.innerHTML, /Out of stock/);
-  assert.match(page.grid.innerHTML, /Request a quote/);
+  assert.match(page.grid.innerHTML, /Price on request/);
   assert.match(page.filters.innerHTML, /data-category="battery"/);
-  page.filters.click({ target: { closest: () => ({ dataset: { category: 'battery' }, classList: { add() {} } }) } });
+  page.filters.click({ target: { closest: () => ({ dataset: { category: 'battery' }, setAttribute() {}, classList: { add() {} } }) } });
   assert.match(page.grid.innerHTML, /Battery/);
   assert.doesNotMatch(page.grid.innerHTML, /&lt;Panel &amp; Battery&gt;/);
 });
@@ -262,33 +280,18 @@ test('official social links are available without fake accounts', () => {
   assert.match(html, /mailto:sales@restarsolar\.com/);
 });
 
-test('social icons keep the homepage artwork and order on every content page', () => {
-  const expectedIcons = [
-    ['Facebook', 'ico-facebook'],
-    ['LinkedIn', 'ico-linkedin'],
-    ['Instagram', 'ico-instagram'],
-    ['Pinterest', 'ico-pinterest'],
-    ['Email', 'ico-email'],
-    ['WhatsApp', 'ico-whatsapp'],
-    ['WeChat', 'ico-wechat'],
-  ];
-
+test('content pages use the homepage shell, routing section links back to Home', () => {
+  const home = read('index.html');
+  const shell = (source, tag, className) =>
+    source.match(new RegExp('<' + tag + ' class="' + className + '">[\\s\\S]*?<\\/' + tag + '>'))[0];
+  const normalized = block => block.replace(/ aria-current="page"| aria-controls="navLinks"/g, '')
+    .replace(/href="index\.html#/g, 'href="#');
+  const icons = source => [...source.matchAll(/class="util-social-link"[^>]*>[\s\S]*?<\/svg>/g)].map(match => match[0]);
   for (const page of PAGES) {
     const html = read(page);
-    const socialBlock = html.match(/<div class="socials"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
-    let previousIndex = -1;
-
-    for (const [label, icon] of expectedIcons) {
-      const labelIndex = socialBlock.indexOf(`aria-label="${label}"`);
-      assert.ok(labelIndex > previousIndex, `${page} must keep ${label} in the homepage order`);
-      assert.match(
-        socialBlock,
-        new RegExp(`aria-label="${label}"[^>]*>[\\s\\S]*?<use href="assets/icons/social-icons\\.svg#${icon}"`),
-        `${page} must use the shared ${label} SVG`,
-      );
-      previousIndex = labelIndex;
-    }
-
-    assert.doesNotMatch(socialBlock, />\s*(?:f|ig|wc|wa|@)\s*</i, `${page} must not fall back to text initials`);
+    assert.match(html, /assets\/css\/storefront\.css/, page);
+    assert.equal(normalized(shell(html, 'header', 'header')), shell(home, 'header', 'header'), page);
+    assert.equal(normalized(shell(html, 'footer', 'footer')), shell(home, 'footer', 'footer'), page);
+    assert.deepEqual(icons(html), icons(home), page);
   }
 });

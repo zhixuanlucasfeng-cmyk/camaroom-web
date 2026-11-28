@@ -92,7 +92,9 @@
     var table = language === 'fr' ? window.RS_FRENCH : language === 'ar' ? arabic : null;
     return table && table[value] || value;
   }
-  var arabic = { Home:'الرئيسية', Products:'المنتجات', Projects:'المشاريع', Download:'التنزيلات', News:'الأخبار', FAQ:'الأسئلة الشائعة', 'Contact Us':'اتصل بنا', Country:'البلد', 'All Products':'جميع المنتجات', 'Solar Panel':'الألواح الشمسية', 'Solar Battery':'البطاريات', 'Solar Inverter':'العاكسات', 'Solar Charge Controller':'منظمات الشحن', 'Other Solar Products':'منتجات أخرى', 'Inquire Now →':'استفسر الآن ←', Submit:'إرسال', Name:'الاسم', 'Phone or email':'الهاتف أو البريد الإلكتروني', Subject:'الموضوع', Message:'الرسالة', 'Request a quote':'اطلب عرض سعر' };
+  var arabic = { Cart:'سلة الطلبات', About:'من نحن', Contact:'اتصل بنا', Catalogue:'الكتالوج', Certificates:'الشهادات',
+    Explore:'استكشف', 'Follow us':'تابعنا', '© 2026 Restar Solar. All rights reserved.':'© 2026 ريستار سولار. جميع الحقوق محفوظة.',
+    Menu:'القائمة', 'Open full catalogue with cart':'فتح الدليل الكامل مع سلة الطلبات', Home:'الرئيسية', Products:'المنتجات', Projects:'المشاريع', Download:'تحميل', News:'الأخبار', FAQ:'الأسئلة الشائعة', 'Contact Us':'اتصل بنا', Country:'البلد', 'All Products':'جميع المنتجات', 'Solar Panel':'الألواح الشمسية', 'Solar Battery':'البطاريات', 'Solar Inverter':'العاكسات', 'Solar Charge Controller':'منظمات الشحن', 'Other Solar Products':'منتجات أخرى', 'Inquire Now →':'استفسر الآن ←', Submit:'إرسال', Name:'الاسم', 'Phone or email':'الهاتف أو البريد الإلكتروني', Subject:'الموضوع', Message:'الرسالة', 'Request a quote':'اطلب عرض سعر' };
 
   function translate(root) {
     if (!root) return;
@@ -133,7 +135,7 @@
     document.querySelectorAll('a[href]').forEach(function (link) {
       if (link === floating || link.getAttribute('href').startsWith('#')) return;
       var url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || !/\/(?:index|products|projects|downloads|news|faq|contact)\.html$/.test(url.pathname)) return;
+      if (url.origin !== location.origin || !/\/(?:index|products|projects|downloads|news|faq|contact|solutions)\.html$/.test(url.pathname)) return;
       url.searchParams.set('country', current);
       url.searchParams.set('lang', language);
       link.href = url.pathname + url.search + url.hash;
@@ -147,7 +149,68 @@
     text: text, translate: translate, update: update
   };
   update(current, language);
-  if (document.querySelector('.site-header')) {
+  var siteHeader = document.querySelector('.site-header');
+  var storefrontPicker = document.querySelector('[data-storefront-language]');
+  function navigateWith(key, value) {
+    var url = new URL(location.href);
+    url.searchParams.set('country', current);
+    if (key === 'country') {
+      if (preference) url.searchParams.set('lang', preference);
+      else url.searchParams.delete('lang');
+    }
+    url.searchParams.set(key, value);
+    location.assign(url.href);
+  }
+  function chooseLanguage(lang) {
+    countries.storageSet('rs_language', lang);
+    navigateWith('lang', lang);
+  }
+  if (storefrontPicker) {
+    storefrontPicker.querySelectorAll('[data-lang]').forEach(function (button) {
+      var selected = button.dataset.lang === language;
+      button.classList.toggle('on', selected);
+      button.setAttribute('aria-pressed', String(selected));
+      button.onclick = function () { chooseLanguage(button.dataset.lang); };
+    });
+    var market = countries.COUNTRIES[current];
+    var cartLink = document.getElementById('storefront-cart');
+    if (cartLink && current !== 'OTHER') {
+      var items = window.RSCartCheckout.loadCountryCart(localStorage, current);
+      document.getElementById('cart-count').textContent = items.reduce(function (count, item) {
+        return count + (Number(item.qty) || 0);
+      }, 0);
+      cartLink.hidden = false;
+    }
+    var select = document.getElementById('countrySel');
+    countries.ORDER.forEach(function (code) {
+      var option = document.createElement('option');
+      var country = countries.COUNTRIES[code];
+      var other = language === 'fr' ? 'Autre pays' : language === 'ar' ? 'بلد آخر' : 'Other country';
+      option.value = code;
+      option.textContent = country.flag + ' ' + (code === 'OTHER' ? other : country['name_' + language] || country.name);
+      option.selected = code === current;
+      select.appendChild(option);
+    });
+    select.onchange = function () { navigateWith('country', select.value); };
+    var contact = market.contacts[market.config_contact];
+    var email = (market.emails || ['info@restarsolar.com'])[0];
+    ['uPhoneLink','fPhone'].forEach(function (id) {
+      document.getElementById(id).href = 'tel:+' + contact.phone;
+    });
+    ['uPhone','fPhone'].forEach(function (id) { document.getElementById(id).textContent = contact.phone_display; });
+    ['uEmailLink','fEmail'].forEach(function (id) { document.getElementById(id).href = 'mailto:' + email; });
+    ['uEmail','fEmail'].forEach(function (id) { document.getElementById(id).textContent = email; });
+    document.querySelectorAll('.util-social-link[href^="mailto:"]').forEach(function (link) { link.href = 'mailto:' + email; });
+    ['navWa','utilWaSocial','fWa'].forEach(function (id) { document.getElementById(id).href = floating.href; });
+    var countryName = market['name_' + language] || market.name;
+    document.querySelector('.footer-tag').textContent = language === 'fr'
+      ? 'Énergie solaire fiable pour les maisons, boutiques et entreprises ' + market.fr_of + '.'
+      : language === 'ar' ? 'طاقة شمسية موثوقة للمنازل والمحلات والشركات في ' + countryName + '.'
+      : 'Reliable solar power for homes, shops and businesses in ' + countryName + '.';
+    document.querySelector('.footer-bottom span:last-child').textContent = (language === 'fr'
+      ? 'Fourniture et installation solaire' : language === 'ar' ? 'توريد وتركيب الطاقة الشمسية' : 'Solar supply & installation') + ' · ' + countryName;
+  }
+  if (siteHeader) {
     var picker = document.createElement('div');
     picker.className = 'site-language';
     picker.setAttribute('aria-label', 'Language');
@@ -156,16 +219,12 @@
       button.type = 'button';
       button.textContent = lang.toUpperCase();
       button.setAttribute('aria-pressed', String(lang === language));
-      button.onclick = function () {
-        countries.storageSet('rs_language', lang);
-        var url = new URL(location.href);
-        url.searchParams.set('lang', lang);
-        url.searchParams.set('country', current);
-        location.assign(url.href);
-      };
+      button.onclick = function () { chooseLanguage(lang); };
       picker.appendChild(button);
     });
-    document.querySelector('.site-header').prepend(picker);
+    siteHeader.prepend(picker);
+  }
+  if (siteHeader || storefrontPicker) {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     translate(document.body);
