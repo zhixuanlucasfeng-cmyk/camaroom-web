@@ -156,8 +156,13 @@ img{max-width:100%;display:block}
 .offer-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:48px}
 .ocard{border-radius:0;padding:8px;text-align:center;background:transparent;border:0;transition:transform .3s ease}
 .ocard:hover{transform:translateY(-4px)}
-.ocard .ic{width:76px;height:76px;display:grid;place-items:center;border-radius:50%;background:#fff;border:2px solid var(--sun);margin:0 auto 16px;color:var(--sun)}
-.ocard .ic svg{width:30px;height:30px}
+.ocard{display:block;color:inherit}
+.ocard .ph{aspect-ratio:1;display:flex;align-items:center;justify-content:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:16px;overflow:hidden;transition:border-color .3s ease}
+.ocard .ph img{min-width:0;max-width:100%;height:100%;object-fit:contain}
+.ocard .ph--kit img{flex:1}
+.ocard:hover .ph{border-color:var(--sun)}
+.ocard:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
+@media(max-width:720px){.ocard .ph{aspect-ratio:16/10}}
 .ocard h3{font-size:17px;font-weight:700;color:var(--navy)}
 .ocard p{color:var(--muted);font-size:14px;margin-top:8px}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 10px}
@@ -680,11 +685,13 @@ const ICON = {
 };
 const CAT_COLOR = {panel:"#2E86C1",battery:"#279E5B",inverter:"#7C5CDB",light:"#F2A516",kit:"#EC6A2C",controller:"#13A1A1",pump:"#1E6FB8",ess:"#6D28D9",ac:"#22D3EE",fan:"#2DD4BF",fridge:"#3B82F6"};
 const OFFER = [
-  {icon:"panel", t:{en:"Solar panels",fr:"Panneaux solaires",ar:"الألواح الشمسية"}, d:{en:"Mono panels from 100W to 550W.",fr:"Panneaux mono de 100W à 550W.",ar:"ألواح أحادية البلورة من 100 إلى 550 واط."}},
-  {icon:"battery", t:{en:"Batteries",fr:"Batteries",ar:"البطاريات"}, d:{en:"Lithium and tubular storage.",fr:"Stockage lithium et tubulaire.",ar:"تخزين بطاريات الليثيوم والأنبوبية."}},
-  {icon:"inverter", t:{en:"Inverters",fr:"Onduleurs",ar:"العاكسات"}, d:{en:"Hybrid inverters with MPPT.",fr:"Onduleurs hybrides avec MPPT.",ar:"عاكسات هجينة مزودة بتقنية MPPT."}},
-  {icon:"light", t:{en:"Lighting",fr:"Éclairage",ar:"الإضاءة"}, d:{en:"Solar street and area lights.",fr:"Lampadaires et éclairage solaire.",ar:"إنارة شمسية للشوارع والمناطق."}},
-  {icon:"kit", t:{en:"Complete kits",fr:"Kits complets",ar:"أطقم متكاملة"}, d:{en:"Ready-to-install systems.",fr:"Systèmes prêts à installer.",ar:"أنظمة جاهزة للتركيب."}}
+  // Photos are real catalogue assets (2026-11-28); inverter/light are product-only crops of INV-077.jpg and OTH-145.jpg.
+  {icon:"panel", cat:"panel", img:["assets/products/SP-005.jpg"], t:{en:"Solar panels",fr:"Panneaux solaires",ar:"الألواح الشمسية"}, d:{en:"Mono panels from 100W to 550W.",fr:"Panneaux mono de 100W à 550W.",ar:"ألواح أحادية البلورة من 100 إلى 550 واط."}},
+  {icon:"battery", cat:"battery", img:["assets/products/BAT-066.jpg"], t:{en:"Batteries",fr:"Batteries",ar:"البطاريات"}, d:{en:"Lithium and tubular storage.",fr:"Stockage lithium et tubulaire.",ar:"تخزين بطاريات الليثيوم والأنبوبية."}},
+  {icon:"inverter", cat:"inverter", img:["assets/offer/inverter-rt-hy.jpg"], t:{en:"Inverters",fr:"Onduleurs",ar:"العاكسات"}, d:{en:"Hybrid inverters with MPPT.",fr:"Onduleurs hybrides avec MPPT.",ar:"عاكسات هجينة مزودة بتقنية MPPT."}},
+  {icon:"light", cat:"light", alt:"kit", img:["assets/offer/street-light.jpg"], t:{en:"Lighting",fr:"Éclairage",ar:"الإضاءة"}, d:{en:"Solar street and area lights.",fr:"Lampadaires et éclairage solaire.",ar:"إنارة شمسية للشوارع والمناطق."}},
+  // No kit product exists in the catalogue, so the card arranges the real panel, inverter and battery and opens the full catalogue.
+  {icon:"kit", cat:"all", img:["assets/products/SP-005.jpg","assets/offer/inverter-rt-hy.jpg","assets/products/BAT-066.jpg"], t:{en:"Complete kits",fr:"Kits complets",ar:"أطقم متكاملة"}, d:{en:"Ready-to-install systems.",fr:"Systèmes prêts à installer.",ar:"أنظمة جاهزة للتركيب."}}
 ];
 const WHY = [
   {t:{en:"Genuine equipment",fr:"Matériel authentique",ar:"معدات أصلية"}, d:{en:"Brand-name panels, batteries, and inverters — not grey-market copies.",fr:"Panneaux, batteries et onduleurs de marque — pas de copies.",ar:"ألواح وبطاريات وعاكسات أصلية من علامات معروفة — ليست نسخًا مقلدة."}},
@@ -841,7 +848,13 @@ const priceHTML = p => {
 };
 const wa = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 function renderOffer(){
-  document.getElementById("offerGrid").innerHTML = OFFER.map(o=>`<div class="ocard"><div class="ic" style="color:${CAT_COLOR[o.icon]}">${ICON[o.icon]}</div><h3>${tr(o.t)}</h3><p>${tr(o.d)}</p></div>`).join("");
+  const grid = document.getElementById("offerGrid");
+  grid.innerHTML = OFFER.map(o=>`<a class="ocard" href="#products" data-cat="${o.cat}" data-alt="${o.alt||''}"><div class="ph${o.img.length>1?' ph--kit':''}">${o.img.map(src=>`<img src="${src}" alt="" loading="lazy" decoding="async">`).join("")}</div><h3>${tr(o.t)}</h3><p>${tr(o.d)}</p></a>`).join("");
+  grid.querySelectorAll(".ocard").forEach(a=>a.onclick=()=>{
+    // The served catalogue may file lights under "kit" (shown as Others), hence the fallback.
+    activeCat = [a.dataset.cat, a.dataset.alt].find(c=>CATALOG_PRODUCTS.some(p=>!p.hidden&&p.cat===c)) || "all";
+    renderFilters(); renderGrid();
+  });
 }
 function renderWhy(){
   document.getElementById("whyGrid").innerHTML = WHY.map((w,i)=>`<div class="why-card"><div class="n">0${i+1}</div><h3>${tr(w.t)}</h3><p>${tr(w.d)}</p></div>`).join("");
