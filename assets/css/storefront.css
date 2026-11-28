@@ -374,3 +374,12 @@ img{max-width:100%;display:block}
   .header .nav-contact{padding:8px 10px;font-size:13px}
   .header .nav-right{gap:5px}
 }
+/* Industrial restraint (2026-11-29): square chips and quick links, flat buttons,
+   no hover lifts, glows, light sweeps or coloured card stripes. */
+.qcard,.chip{border-radius:4px}
+.btn--sun,.btn--sun:hover,.btn--dark,.btn--dark:hover{box-shadow:none}
+.btn:hover,.qcard:hover,.ocard:hover,.why-card:hover,.cert:hover,.card:hover{transform:none}
+.card:hover{border-color:var(--line-2);box-shadow:0 10px 24px -18px rgba(0,32,72,.45)}
+.card-art{background:#fff;border-bottom:1px solid var(--line)}
+.card-art::after,.card-art .sheen{display:none}
+.cat-tag{color:var(--navy)}

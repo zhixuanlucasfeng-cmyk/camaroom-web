@@ -63,7 +63,7 @@ button,input,textarea,select{font:inherit}
 .faq-answer p{margin:12px 0}
 .faq-answer ol{padding-left:24px}
 .category-list{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-.category-list button{border:1px solid #b8c0ca;background:#fff;color:var(--brand-blue);padding:9px 15px;border-radius:999px;cursor:pointer;font-weight:700}
+.category-list button{border:1px solid #b8c0ca;background:#fff;color:var(--brand-blue);padding:9px 15px;border-radius:4px;cursor:pointer;font-weight:700}
 .category-list button:hover,.category-list button.active{background:var(--brand-blue);border-color:var(--brand-blue);color:#fff}
 .product-card img{object-fit:contain;padding:16px;background:#fff}
 .product-card .meta{color:var(--brand-orange-dark);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}

@@ -6,7 +6,9 @@ test('French product descriptions translate prose without changing model, measur
   const before = JSON.stringify(row);
   const product = Catalog.adaptProduct(row, 'CM');
   assert.equal(product.desc.fr, 'Stockage d’énergie pour les entreprises, Alimentation de secours pour la maison');
-  assert.equal(product.desc.en, row.use_cases);
+  assert.equal(product.desc.en, 'Business energy storage, Home backup power');
+  assert.equal(product.desc.ar, 'تخزين الطاقة للشركات, طاقة احتياطية للمنازل');
+  assert.ok(!/_/.test(product.specs.en['Use cases']));
   assert.equal(product.name, row.name);
   assert.equal(product.specs.fr.Modèle, row.model);
   assert.equal(product.specs.fr['Puissance (W)'], row.wattage);

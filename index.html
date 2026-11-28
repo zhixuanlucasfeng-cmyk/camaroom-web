@@ -36,7 +36,7 @@
 <meta name="twitter:title" content="Restar Solar — Reliable solar power across Africa">
 <meta name="twitter:description" content="Solar panels, batteries and inverters for homes, shops and businesses across Cameroon, Mali, Nigeria and Sudan.">
 <meta name="twitter:image" content="https://restarsolar.net/assets/video/poster.jpg">
-<link rel="stylesheet" href="assets/css/storefront.css?v=20261129-nav">
+<link rel="stylesheet" href="assets/css/storefront.css?v=20261129-labels">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -377,7 +377,7 @@
 <script src="assets/js/french.js?v=20261129-nav"></script>
 <script src="assets/js/site-shell.js?v=20261129-nav"></script>
 <script src="assets/data/products.js"></script>
-<script src="assets/js/catalog.js?v=20261113-catalog-recovery"></script>
+<script src="assets/js/catalog.js?v=20261129-labels"></script>
 <script>
 const CONFIG = { whatsapp:"8618707737002", phone:"+86 187 0773 7002", email:"info@restarsolar.com", address:"Douala, Cameroon" };
 const AGENT_ORIGIN = "https://rest-solar-agent-cm.onrender.com";
@@ -403,13 +403,15 @@ const ICON = {
 };
 const CAT_COLOR = {panel:"#2E86C1",battery:"#279E5B",inverter:"#7C5CDB",light:"#F2A516",kit:"#EC6A2C",controller:"#13A1A1",pump:"#1E6FB8",ess:"#6D28D9",ac:"#22D3EE",fan:"#2DD4BF",fridge:"#3B82F6"};
 const OFFER = [
-  // Photos are real catalogue assets (2026-11-28); inverter/light are product-only crops of INV-077.jpg and OTH-145.jpg.
-  {icon:"panel", cat:"panel", img:["assets/products/SP-005.jpg"], t:{en:"Solar panels",fr:"Panneaux solaires",ar:"الألواح الشمسية"}, d:{en:"Mono panels from 100W to 550W.",fr:"Panneaux mono de 100W à 550W.",ar:"ألواح أحادية البلورة من 100 إلى 550 واط."}},
-  {icon:"battery", cat:"battery", img:["assets/products/BAT-066.jpg"], t:{en:"Batteries",fr:"Batteries",ar:"البطاريات"}, d:{en:"Lithium and tubular storage.",fr:"Stockage lithium et tubulaire.",ar:"تخزين بطاريات الليثيوم والأنبوبية."}},
-  {icon:"inverter", cat:"inverter", img:["assets/offer/inverter-rt-hy.jpg"], t:{en:"Inverters",fr:"Onduleurs",ar:"العاكسات"}, d:{en:"Hybrid inverters with MPPT.",fr:"Onduleurs hybrides avec MPPT.",ar:"عاكسات هجينة مزودة بتقنية MPPT."}},
-  {icon:"light", cat:"light", alt:"kit", img:["assets/offer/street-light.jpg"], t:{en:"Lighting",fr:"Éclairage",ar:"الإضاءة"}, d:{en:"Solar street and area lights.",fr:"Lampadaires et éclairage solaire.",ar:"إنارة شمسية للشوارع والمناطق."}},
-  // No kit product exists in the catalogue, so the card arranges the real panel, inverter and battery and opens the full catalogue.
-  {icon:"kit", cat:"all", img:["assets/products/SP-005.jpg","assets/offer/inverter-rt-hy.jpg","assets/products/BAT-066.jpg"], t:{en:"Complete kits",fr:"Kits complets",ar:"أطقم متكاملة"}, d:{en:"Ready-to-install systems.",fr:"Systèmes prêts à installer.",ar:"أنظمة جاهزة للتركيب."}}
+  // Photos are real catalogue assets (checked 2026-11-29 against the live catalogue):
+  // SP-114 RT9H-M, BAT-061 RF12-100A, INV-077 RT-HY (product-only crop), OTH-145 street light (crop), ESS-001.
+  // Copy states only what the catalogue lists: panels RTM003M (3W) to RT9H-M (725-750W); GEL/AGM/lithium batteries;
+  // hybrid/off-grid/on-grid inverters. The catalogue has no kit product, so the fifth card is the real all-in-one ESS.
+  {icon:"panel", cat:"panel", img:["assets/products/SP-114.jpg"], t:{en:"Solar panels",fr:"Panneaux solaires",ar:"الألواح الشمسية"}, d:{en:"Mono panels from 3W to 750W.",fr:"Panneaux mono de 3W à 750W.",ar:"ألواح أحادية البلورة من 3 إلى 750 واط."}},
+  {icon:"battery", cat:"battery", img:["assets/products/BAT-061.jpg"], t:{en:"Batteries",fr:"Batteries",ar:"البطاريات"}, d:{en:"Lithium, gel and AGM batteries.",fr:"Batteries lithium, gel et AGM.",ar:"بطاريات ليثيوم وجل و AGM."}},
+  {icon:"inverter", cat:"inverter", img:["assets/offer/inverter-rt-hy.jpg"], t:{en:"Inverters",fr:"Onduleurs",ar:"العاكسات"}, d:{en:"Hybrid, off-grid and on-grid inverters.",fr:"Onduleurs hybrides, hors réseau et réseau.",ar:"عاكسات هجينة ومستقلة ومتصلة بالشبكة."}},
+  {icon:"light", cat:"light", alt:"kit", img:["assets/offer/street-light.jpg"], t:{en:"Lighting",fr:"Éclairage",ar:"الإضاءة"}, d:{en:"Solar street and flood lights.",fr:"Lampadaires et projecteurs solaires.",ar:"إنارة شمسية للشوارع وكشافات."}},
+  {icon:"kit", cat:"ess", img:["assets/products/ESS-001.jpg"], t:{en:"Energy storage",fr:"Stockage d'énergie",ar:"تخزين الطاقة"}, d:{en:"All-in-one storage systems.",fr:"Systèmes de stockage tout-en-un.",ar:"أنظمة تخزين متكاملة."}}
 ];
 const WHY = [
   {t:{en:"Genuine equipment",fr:"Matériel authentique",ar:"معدات أصلية"}, d:{en:"Brand-name panels, batteries, and inverters — not grey-market copies.",fr:"Panneaux, batteries et onduleurs de marque — pas de copies.",ar:"ألواح وبطاريات وعاكسات أصلية من علامات معروفة — ليست نسخًا مقلدة."}},

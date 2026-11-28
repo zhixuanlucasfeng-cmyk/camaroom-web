@@ -67,11 +67,54 @@
     'Dual Glass': 'Double verre'
   };
 
-  function frenchDescription(value) {
+  // Backend use-case tags are internal keys; customers see these labels instead.
+  var ENGLISH_DESCRIPTION = {
+    home_backup: 'Home backup power',
+    shop_fridge: 'Shop and business refrigeration',
+    borehole_pump: 'Borehole and water pumping',
+    street_lighting: 'Street and outdoor lighting',
+    business_ess: 'Business energy storage',
+    high_efficiency: 'High-efficiency installations',
+    business_high_watt: 'Large commercial solar arrays',
+    lifepo4: 'Long-life lithium storage'
+  };
+  var ARABIC_DESCRIPTION = {
+    home_backup: 'طاقة احتياطية للمنازل',
+    shop_fridge: 'تبريد للمتاجر والأعمال',
+    borehole_pump: 'ضخ المياه والآبار',
+    street_lighting: 'إنارة الشوارع والإنارة الخارجية',
+    business_ess: 'تخزين الطاقة للشركات',
+    high_efficiency: 'تركيبات عالية الكفاءة',
+    business_high_watt: 'محطات شمسية تجارية كبيرة',
+    lifepo4: 'تخزين ليثيوم طويل العمر',
+    'Solar Pump Inverter': 'عاكس لمضخة شمسية',
+    'On-Grid Inverter': 'عاكس متصل بالشبكة',
+    'Off-Grid Inverter': 'عاكس مستقل عن الشبكة',
+    'Hybrid Inverter': 'عاكس هجين',
+    'Other Inverter': 'عاكس آخر',
+    'AGM Battery': 'بطارية AGM',
+    'GEL Battery': 'بطارية جل',
+    'Lithium battery': 'بطارية ليثيوم',
+    'MPPT Controller': 'منظم شحن MPPT',
+    'PWM Controller': 'منظم شحن PWM',
+    'WiFi Monitoring': 'مراقبة عبر WiFi',
+    'Built-in BMS': 'نظام BMS مدمج',
+    'All-in-One': 'متكامل',
+    'Bifacial': 'ثنائي الوجه',
+    'Black Frame': 'إطار أسود',
+    'Full Black': 'أسود بالكامل',
+    'Dual Glass': 'زجاج مزدوج'
+  };
+
+  function labelled(map, value) {
     return compactText(value).split(', ').map(function (part) {
-      return Object.prototype.hasOwnProperty.call(FRENCH_DESCRIPTION, part) ? FRENCH_DESCRIPTION[part] : part;
+      return Object.prototype.hasOwnProperty.call(map, part) ? map[part] : part;
     }).join(', ');
   }
+
+  function frenchDescription(value) { return labelled(FRENCH_DESCRIPTION, value); }
+  function englishDescription(value) { return labelled(ENGLISH_DESCRIPTION, value); }
+  function arabicDescription(value) { return labelled(ARABIC_DESCRIPTION, value); }
 
   function addSpec(target, label, value) {
     var text = compactText(value);
@@ -94,9 +137,10 @@
       ['Use cases', "Cas d'utilisation", 'الاستخدامات', row.use_cases]
     ];
     fields.forEach(function (field) {
-      addSpec(en, field[0], field[3]);
-      addSpec(fr, field[1], ['Use cases', 'Features'].includes(field[0]) ? frenchDescription(field[3]) : field[3]);
-      addSpec(ar, field[2], field[3]);
+      var prose = ['Use cases', 'Features'].includes(field[0]);
+      addSpec(en, field[0], prose ? englishDescription(field[3]) : field[3]);
+      addSpec(fr, field[1], prose ? frenchDescription(field[3]) : field[3]);
+      addSpec(ar, field[2], prose ? arabicDescription(field[3]) : field[3]);
     });
     return { en: en, fr: fr, ar: ar };
   }
@@ -136,7 +180,7 @@
       price: localPrice === null ? legacyXaf : localPrice,
       currency: useLegacyXaf ? 'XAF' : currency,
       stock: finiteNumber(row.stock),
-      desc: { en: description, fr: frenchDescription(description), ar: description },
+      desc: { en: englishDescription(description), fr: frenchDescription(description), ar: arabicDescription(description) },
       specs: buildSpecs(row),
       featured: !!row.featured,
       datasheet: row.datasheet || null,
