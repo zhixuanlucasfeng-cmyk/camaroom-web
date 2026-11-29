@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="stylesheet" href="assets/css/site-shell.css">
+<link rel="stylesheet" href="assets/css/site-shell.css?v=20261129-nav-2">
 <link rel="stylesheet" href="assets/css/corporate.css">
 <link rel="preload" as="image" href="assets/video/poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://rest-solar-agent-cm.onrender.com" crossorigin>
@@ -36,7 +36,7 @@
 <meta name="twitter:title" content="Restar Solar — Reliable solar power across Africa">
 <meta name="twitter:description" content="Solar panels, batteries and inverters for homes, shops and businesses across Cameroon, Mali, Nigeria and Sudan.">
 <meta name="twitter:image" content="https://restarsolar.net/assets/video/poster.jpg">
-<link rel="stylesheet" href="assets/css/storefront.css?v=20261129-shared">
+<link rel="stylesheet" href="assets/css/storefront.css?v=20261129-nav">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -48,7 +48,7 @@
   <symbol id="ico-wechat" viewBox="0 0 24 24"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 01.598.082l1.584.926a.272.272 0 00.14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 01-.023-.156.49.49 0 01.201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.406-.032zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.982.969-.982z"/></symbol>
   <symbol id="ico-pinterest" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></symbol>
 </svg>
-<div id="cart-drawer" class="cart-drawer"></div>
+<div id="cart-drawer" class="cart-drawer"><button id="cart-close" type="button" aria-label="Close">×</button><div id="cart-drawer-content"></div></div>
 <div class="fx-progress" id="fxProgress" aria-hidden="true"></div>
 <div class="util-bar">
   <div class="wrap util-bar-inner">
@@ -70,11 +70,10 @@
       </div>
     </div>
     <div class="util-right">
-      <div class="lang" role="group" aria-label="Language">
-        <button data-lang="en" class="on">EN</button>
-        <button data-lang="fr">FR</button>
-        <button data-lang="ar">AR</button>
-      </div>
+      <select id="countrySel" class="nav-country" aria-label="Country"></select>
+      <select id="languageSel" class="nav-language" aria-label="Language">
+        <option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option>
+      </select>
       <div class="util-social">
         <a class="util-social-link" id="utilWaSocial" style="background:#25D366" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-whatsapp"/></svg></a>
         <a class="util-social-link" style="background:#07C160" href="https://www.restarsolar.com/themes/simplebootx/picbanners/ewm.png" target="_blank" rel="noopener" aria-label="WeChat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wechat"/></svg></a>
@@ -96,28 +95,51 @@
     <a href="#top" class="brand" aria-label="Restar Solar home">
       <img src="logo.webp" alt="Restar Solar" style="height:44px;width:auto;object-fit:contain;">
     </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="products.html" data-i18n="nav.products">Products</a>
-      <a href="solutions.html" data-corporate="solutions">Solutions</a>
-      <a href="projects.html" data-i18n="nav.projects">Projects</a>
-      <a href="#certs" data-corporate="quality">Quality &amp; certifications</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="news.html" data-i18n="nav.news">News</a>
-      <details class="support-menu">
-        <summary data-corporate="support">Support</summary>
-        <div><a href="downloads.html" data-i18n="nav.download">Download</a>
-        <a href="faq.html" data-i18n="nav.faq">FAQ</a></div>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <details class="nav-group" name="restar-primary">
+        <summary data-corporate="navProducts">Products</summary>
+        <div class="nav-panel">
+        <a href="products.html" data-corporate="allProducts">All products</a>
+        <a href="products.html?category=panel" data-corporate="navPanels">Solar Panels</a>
+        <a href="products.html?category=battery" data-corporate="navBatteries">Batteries</a>
+        <a href="products.html?category=inverter" data-corporate="navInverters">Inverters</a>
+        <a href="products.html?category=ess" data-corporate="navStorage">Energy Storage Systems</a>
+        <a href="products.html?category=components" data-corporate="navComponents">Controllers &amp; Accessories</a>
+        </div>
       </details>
-      <a href="#partners" data-corporate="partners">Partners</a>
-      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+      <details class="nav-group" name="restar-primary">
+        <summary data-corporate="navSolutions">Solutions</summary>
+        <div class="nav-panel">
+        <a href="solutions.html" data-corporate="allSolutions">All solutions</a>
+        <a href="solutions.html#residential" data-corporate="navResidential">Residential Solar</a>
+        <a href="solutions.html#commercial" data-corporate="navCommercial">Commercial &amp; Industrial</a>
+        <a href="solutions.html#storage" data-corporate="navEnergy">Energy Storage</a>
+        <a href="solutions.html#off-grid" data-corporate="navOffGrid">Off-grid Solar</a>
+        <a href="solutions.html#pumping" data-corporate="navPumping">Solar Water Pumping</a>
+        <a href="solutions.html#lighting" data-corporate="navLighting">Solar Street Lighting</a>
+        </div>
+      </details>
+      <a href="projects.html" data-i18n="nav.projects">Projects</a>
+      <details class="nav-group" name="restar-primary">
+        <summary data-corporate="navCompany">Company</summary>
+        <div class="nav-panel">
+        <a href="#about" data-corporate="navAbout">About Us</a>
+        <a href="#certs" data-corporate="quality">Quality &amp; Certifications</a>
+        <a href="news.html" data-corporate="navNews">News</a>
+        </div>
+      </details>
+      <details class="nav-group" name="restar-primary">
+        <summary data-corporate="support">Support</summary>
+        <div class="nav-panel">
+        <a href="downloads.html" data-corporate="navDownloads">Downloads</a>
+        <a href="faq.html" data-corporate="navFAQ">FAQ</a>
+        <a href="#partners" data-corporate="partners">Become a Partner</a>
+        </div>
+      </details>
     </nav>
     <div class="nav-right">
-      <select id="countrySel" class="nav-country" aria-label="Country"></select>
-      <a class="btn btn--sun" id="navWa" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
-        <span data-i18n="nav.whatsapp">WhatsApp</span>
-      </a>
-      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a class="btn btn--dark nav-contact" href="contact.html" data-corporate="navContact">Contact Us</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -352,8 +374,8 @@
   <img id="lbImg" class="lb-img" alt="Certificate">
 </div>
 <script src="assets/js/countries.js"></script>
-<script src="assets/js/french.js"></script>
-<script src="assets/js/site-shell.js"></script>
+<script src="assets/js/french.js?v=20261129-nav"></script>
+<script src="assets/js/site-shell.js?v=20261129-nav"></script>
 <script src="assets/data/products.js"></script>
 <script src="assets/js/catalog.js?v=20261113-catalog-recovery"></script>
 <script>
@@ -686,7 +708,7 @@ function applyI18n(){
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
   document.dispatchEvent(new Event("restar:context"));
-  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  document.getElementById("languageSel").value = lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n"); if(I18N[lang][k]!==undefined) el.textContent=t(k);});
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{const k=el.getAttribute("data-i18n-ph"); if(I18N[lang][k]!==undefined) el.placeholder=t(k);});
 }
@@ -694,7 +716,7 @@ function wireContacts(){
   const hello = lang==='fr' ? "Bonjour Restar Solar, j'ai une question sur le solaire."
     : lang==='ar' ? "مرحبًا ريستار سولار، لدي سؤال حول الطاقة الشمسية."
     : "Hello Restar Solar, I have a question about solar.";
-  ["navWa","heroWa","directWa","fWa","utilWaSocial"].forEach(id=>{const el=document.getElementById(id); if(el) el.href=wa(hello);});
+  ["heroWa","directWa","fWa","utilWaSocial"].forEach(id=>{const el=document.getElementById(id); if(el) el.href=wa(hello);});
   const emailBlock = document.getElementById("cEmail");
   emailBlock.replaceChildren();
   (CONFIG.emails || [CONFIG.email]).forEach((email, index) => {
@@ -728,18 +750,17 @@ document.getElementById("formSend").onclick=()=>{
   window.open(wa(lines.filter(Boolean).join("\n")),"_blank","noopener");
   setTimeout(()=>ok.style.display="none",4000);
 };
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
-  lang=b.dataset.lang;
+document.getElementById("languageSel").onchange = event => {
+  lang=event.target.value;
   langChosen=true;
   RSSite.saveLanguage(lang);
   const languageUrl = new URL(location.href);
   languageUrl.searchParams.set('lang', lang);
   history.replaceState(null, '', languageUrl);
-  document.querySelectorAll(".lang button").forEach(x=>x.classList.toggle("on",x===b));
   renderAll();
   renderCountrySelect();
   renderCountryContacts(RSCountries.COUNTRIES[COUNTRY]);
-});
+};
 document.getElementById("countrySel").onchange = e => requestCountrySwitch(e.target.value);
 
 /* First-visit notice: says which country is being shown, because it was
@@ -764,9 +785,6 @@ document.getElementById("geoBannerChange").onclick = () => {
 };
 document.getElementById("geoBannerClose").onclick = e => { e.preventDefault(); dismissBanner(); };
 
-const burger=document.getElementById("burger"), navLinks=document.getElementById("navLinks");
-burger.onclick=()=>{const o=navLinks.classList.toggle("open");burger.setAttribute("aria-expanded",o);};
-navLinks.querySelectorAll("a").forEach(a=>a.onclick=()=>{navLinks.classList.remove("open");burger.setAttribute("aria-expanded",false);});
 function observeReveals(){
   // Animate section eyebrows, headings, sub-leads outside hero
   document.querySelectorAll(".section .eyebrow,.section .h-lead,.section .sub-lead").forEach(el=>{
@@ -910,7 +928,6 @@ function applyCountry(code){
   // A country's own language on first visit; the visitor's pick wins after that.
   if (!langChosen) {
     lang = country.lang;
-    document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
   }
 
   // Top utility bar, footer, and the inquiry form's WhatsApp target.
@@ -1358,7 +1375,7 @@ if (!RSCountries.resolveCountrySync()) {
 }
 </script>
 <script src="assets/js/cart-checkout.js"></script>
-<script src="assets/js/cart.js"></script>
+<script src="assets/js/cart.js?v=20261129-nav"></script>
 <script>
 if (new URLSearchParams(location.search).get('cart') === 'open') {
   document.addEventListener('DOMContentLoaded', () => {
@@ -1366,6 +1383,6 @@ if (new URLSearchParams(location.search).get('cart') === 'open') {
   });
 }
 </script>
-<script defer src="assets/js/corporate.js"></script>
+<script defer src="assets/js/corporate.js?v=20261129-nav"></script>
 </body>
 </html>

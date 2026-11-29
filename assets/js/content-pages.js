@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  var navToggle = document.querySelector('.nav-toggle, .storefront-page .burger');
-  var nav = document.querySelector('.main-nav, .storefront-page .nav-links');
+  var navToggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.main-nav');
   if (navToggle && nav) {
     nav.id = nav.id || 'page-navigation';
     navToggle.setAttribute('aria-controls', nav.id);
@@ -71,12 +71,18 @@
   var catalog = window.RSCatalog;
   var catalogProducts = [];
   var inventory = {};
-  var activeCategory = 'all';
+  var requestedCategory = params.get('category') || 'all';
+  var activeCategory = requestedCategory;
   var catalogLoading = false;
   var searchInput = document.getElementById('product-search');
   var productCount = document.getElementById('product-count');
   var searchTerm = '';
   var categoryOrder = ['panel', 'inverter', 'battery', 'controller', 'ess'];
+  function matchesCategory(product) {
+    var category = displayCategory(product);
+    return activeCategory === 'all' || category === activeCategory ||
+      (activeCategory === 'components' && (category === 'controller' || category === 'other'));
+  }
   function displayCategory(product) { return categoryOrder.indexOf(product.cat) >= 0 ? product.cat : 'other'; }
   var categoryNames = {
     all: 'All Products', panel: 'Solar Panel', battery: 'Solar Battery', inverter: 'Solar Inverter',
@@ -122,7 +128,7 @@
     if (!productGrid) return;
     var rows = visibleProducts().filter(function (product) {
       var searchable = [product.name, product.id, product.model, product.desc && (product.desc[language] || product.desc.en), JSON.stringify(product.specs || {})].join(' ').toLocaleLowerCase();
-      return (activeCategory === 'all' || displayCategory(product) === activeCategory) && searchable.includes(searchTerm);
+      return matchesCategory(product) && searchable.includes(searchTerm);
     });
     if (productCount) productCount.textContent = rows.length + ' ' + productText('count');
     productGrid.innerHTML = rows.map(function (product) {
@@ -169,9 +175,10 @@
     function renderFilters() {
       var present = new Set(visibleProducts().map(displayCategory));
       var categories = ['all'].concat(categoryOrder.concat('other').filter(function (category) { return present.has(category); }));
+      if (requestedCategory === 'components' && (present.has('controller') || present.has('other'))) categories.push('components');
       if (categories.indexOf(activeCategory) === -1) activeCategory = 'all';
       productFilters.innerHTML = categories.map(function (category) {
-        return '<button type="button" data-category="' + safe(category) + '" aria-pressed="' + (category === activeCategory) + '" class="chip' + (category === activeCategory ? ' active on' : '') + '">' + safe(categoryNames[category] || categoryNames.other) + '</button>';
+        return '<button type="button" data-category="' + safe(category) + '" aria-pressed="' + (category === activeCategory) + '" class="chip' + (category === activeCategory ? ' active on' : '') + '">' + safe(category === 'components' ? site.text('Controllers & Accessories') : categoryNames[category] || categoryNames.other) + '</button>';
       }).join('');
       site.translate(productFilters);
     }
@@ -192,7 +199,7 @@
       catalogLoading = true;
       catalogProducts = [];
       inventory = {};
-      activeCategory = 'all';
+      activeCategory = requestedCategory;
       productFilters.innerHTML = '';
       productGrid.innerHTML = '<p class="empty">' + productText('loading') + '</p>';
       if (catalogNotice) catalogNotice.hidden = true;

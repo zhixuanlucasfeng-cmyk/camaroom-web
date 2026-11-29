@@ -53,7 +53,7 @@
   }
 
   function renderDrawer() {
-    var drawer = document.getElementById('cart-drawer');
+    var drawer = document.getElementById('cart-drawer-content');
     var countEl = document.getElementById('cart-count');
     if (countEl) countEl.textContent = String(count());
     if (!drawer) return;
@@ -151,10 +151,20 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var toggle = document.getElementById('cart-toggle');
-    if (toggle) {
-      toggle.addEventListener('click', function () {
-        var drawer = document.getElementById('cart-drawer');
-        drawer.classList.toggle('open');
+    var drawer = document.getElementById('cart-drawer');
+    var close = document.getElementById('cart-close');
+    if (toggle && drawer && close) {
+      function setOpen(open) {
+        drawer.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        (open ? close : toggle).focus();
+      }
+      toggle.setAttribute('aria-controls', 'cart-drawer');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', function () { setOpen(!drawer.classList.contains('open')); });
+      close.addEventListener('click', function () { setOpen(false); });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && drawer.classList.contains('open')) setOpen(false);
       });
     }
     if (typeof updateCartToggle === 'function') updateCartToggle();

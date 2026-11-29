@@ -92,7 +92,7 @@
     var table = language === 'fr' ? window.RS_FRENCH : language === 'ar' ? arabic : null;
     return table && table[value] || value;
   }
-  var arabic = { Cart:'سلة الطلبات', About:'من نحن', Contact:'اتصل بنا', Catalogue:'الكتالوج', Certificates:'الشهادات',
+  var arabic = { 'Controllers & Accessories':'المنظمات والملحقات', Cart:'سلة الطلبات', Language:'اللغة', 'Main navigation':'التنقل الرئيسي', About:'من نحن', Contact:'اتصل بنا', Catalogue:'الكتالوج', Certificates:'الشهادات',
     Explore:'استكشف', 'Follow us':'تابعنا', '© 2026 Restar Solar. All rights reserved.':'© 2026 ريستار سولار. جميع الحقوق محفوظة.',
     Menu:'القائمة', 'Open full catalogue with cart':'فتح الدليل الكامل مع سلة الطلبات', Home:'الرئيسية', Products:'المنتجات', Projects:'المشاريع', Download:'تحميل', News:'الأخبار', FAQ:'الأسئلة الشائعة', 'Contact Us':'اتصل بنا', Country:'البلد', 'All Products':'جميع المنتجات', 'Solar Panel':'الألواح الشمسية', 'Solar Battery':'البطاريات', 'Solar Inverter':'العاكسات', 'Solar Charge Controller':'منظمات الشحن', 'Other Solar Products':'منتجات أخرى', 'Inquire Now →':'استفسر الآن ←', Submit:'إرسال', Name:'الاسم', 'Phone or email':'الهاتف أو البريد الإلكتروني', Subject:'الموضوع', Message:'الرسالة', 'Request a quote':'اطلب عرض سعر' };
 
@@ -166,12 +166,8 @@
     navigateWith('lang', lang);
   }
   if (storefrontPicker) {
-    storefrontPicker.querySelectorAll('[data-lang]').forEach(function (button) {
-      var selected = button.dataset.lang === language;
-      button.classList.toggle('on', selected);
-      button.setAttribute('aria-pressed', String(selected));
-      button.onclick = function () { chooseLanguage(button.dataset.lang); };
-    });
+    storefrontPicker.value = language;
+    storefrontPicker.onchange = function () { chooseLanguage(storefrontPicker.value); };
     var market = countries.COUNTRIES[current];
     var cartLink = document.getElementById('storefront-cart');
     if (cartLink && current !== 'OTHER') {
@@ -201,7 +197,7 @@
     ['uEmailLink','fEmail'].forEach(function (id) { document.getElementById(id).href = 'mailto:' + email; });
     ['uEmail','fEmail'].forEach(function (id) { document.getElementById(id).textContent = email; });
     document.querySelectorAll('.util-social-link[href^="mailto:"]').forEach(function (link) { link.href = 'mailto:' + email; });
-    ['navWa','utilWaSocial','fWa'].forEach(function (id) { document.getElementById(id).href = floating.href; });
+    ['utilWaSocial','fWa'].forEach(function (id) { document.getElementById(id).href = floating.href; });
     var countryName = market['name_' + language] || market.name;
     document.querySelector('.footer-tag').textContent = language === 'fr'
       ? 'Énergie solaire fiable pour les maisons, boutiques et entreprises ' + market.fr_of + '.'
@@ -209,6 +205,65 @@
       : 'Reliable solar power for homes, shops and businesses in ' + countryName + '.';
     document.querySelector('.footer-bottom span:last-child').textContent = (language === 'fr'
       ? 'Fourniture et installation solaire' : language === 'ar' ? 'توريد وتركيب الطاقة الشمسية' : 'Solar supply & installation') + ' · ' + countryName;
+  }
+  var nav = document.querySelector('#navLinks');
+  if (nav) {
+    var menuButton = document.querySelector('#burger');
+    var groups = Array.from(nav.querySelectorAll('.nav-group'));
+    var desktop = window.matchMedia('(min-width: 1025px)');
+    var hoverOpened = new WeakSet();
+    function closeGroups(except) {
+      groups.forEach(function (group) {
+        if (group !== except) { group.open = false; hoverOpened.delete(group); }
+      });
+    }
+    function closeNav() {
+      closeGroups();
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }
+    groups.forEach(function (group) {
+      var summary = group.querySelector('summary');
+      group.addEventListener('pointerenter', function (event) {
+        if (!desktop.matches || event.pointerType !== 'mouse' || group.open) return;
+        closeGroups(group);
+        group.open = true;
+        hoverOpened.add(group);
+      });
+      group.addEventListener('pointerleave', function (event) {
+        if (!desktop.matches || event.pointerType !== 'mouse' || !hoverOpened.has(group)) return;
+        if (!group.contains(document.activeElement)) { group.open = false; hoverOpened.delete(group); }
+      });
+      summary.addEventListener('click', function (event) {
+        if (event.detail > 0 && group.open && hoverOpened.delete(group)) event.preventDefault();
+        else if (!group.open) closeGroups(group);
+      });
+    });
+    menuButton.onclick = function () {
+      if (nav.classList.contains('open')) closeNav();
+      else { nav.classList.add('open'); menuButton.setAttribute('aria-expanded', 'true'); }
+    };
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) closeNav();
+    });
+    document.addEventListener('click', function (event) {
+      if (!nav.contains(event.target) && !menuButton.contains(event.target)) closeNav();
+    });
+    document.addEventListener('focusin', function (event) {
+      if (desktop.matches && !nav.contains(event.target)) closeGroups();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      var open = groups.find(function (group) { return group.open; });
+      if (open) {
+        closeGroups();
+        open.querySelector('summary').focus();
+      } else if (nav.classList.contains('open')) {
+        closeNav();
+        menuButton.focus();
+      }
+    });
+    desktop.addEventListener('change', closeNav);
   }
   if (siteHeader) {
     var picker = document.createElement('div');

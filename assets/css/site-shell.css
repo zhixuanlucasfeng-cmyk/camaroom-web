@@ -11,12 +11,9 @@ body{padding-bottom:90px}
 .site-language button{border:1px solid #b8bfcc;border-radius:4px;background:#fff;color:#004598;padding:6px 12px;min-height:36px;cursor:pointer}
 .site-language button[aria-pressed="true"]{background:#ff9600;color:#241500;border-color:#ff9600}
 .header .brand,.header .nav-right{flex-shrink:0}
-.header #navWa{white-space:nowrap;overflow-wrap:normal;min-width:118px;flex-shrink:0}
-.header #navWa span{white-space:nowrap}
 .hero .hero-inner{padding-inline:24px}
-@media(min-width:721px) and (max-width:1450px){.header .nav{height:auto;min-height:70px;flex-wrap:wrap;padding-block:10px}.header .nav-links{order:3;width:100%;justify-content:center;flex-wrap:wrap}.header .nav-links a{white-space:nowrap}}
 @media(max-width:720px){.header .nav-links{top:100%}.main-nav a,.download-btn,.primary-btn{overflow-wrap:break-word;white-space:normal}.site-header .header-row{flex-wrap:wrap}.top-strip .wrap{flex-wrap:wrap;gap:8px;padding-block:8px}.socials{flex-wrap:wrap}}
-@media(max-width:560px){.header .nav-right{width:100%;min-width:0}.header #countrySel{flex:1;min-width:0}.header #navWa{min-width:110px;padding-inline:12px}.header .brand img{max-width:160px}.site-language{justify-content:center}}
+@media(max-width:560px){.site-language{justify-content:center}}
 .contact-result img{display:block;width:min(100%,280px);height:auto;margin:12px auto}
 #country-contact-dialog{box-sizing:border-box;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border:1px solid #bbc5d2;border-radius:12px;background:#fff;color:#243347}
 #country-contact-dialog::backdrop{background:rgb(0 20 45 / .6)}

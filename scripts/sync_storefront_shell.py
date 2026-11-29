@@ -9,7 +9,7 @@ utilities = re.search(r'<div class="util-bar">.*?(?=<div class="geo-banner")', h
 header = re.search(r'<header class="header">.*?</header>', home, re.S)[0]
 footer = re.search(r'<footer class="footer">.*?</footer>', home, re.S)[0]
 
-utilities = utilities.replace('<div class="lang"', '<div class="lang" data-storefront-language')
+utilities = utilities.replace('id="languageSel"', 'id="languageSel" data-storefront-language')
 utilities = re.sub(
     r'<button id="cart-toggle".*?</button>',
     lambda m: m[0].replace('<button id="cart-toggle" class="util-cart" style="display:none"',
@@ -17,7 +17,6 @@ utilities = re.sub(
                   .replace('</button>', '</a>'),
     utilities, flags=re.S,
 )
-header = header.replace('id="burger"', 'id="burger" aria-controls="navLinks"')
 # Only navigation anchors target the homepage. SVG references remain in-page.
 header, footer = [re.sub(r'(<a\b[^>]*?href=")#', r'\1index.html#', block) for block in (header, footer)]
 for name in ("products", "solutions", "projects", "news", "downloads", "faq", "contact"):

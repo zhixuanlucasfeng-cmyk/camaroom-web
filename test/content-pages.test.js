@@ -284,7 +284,7 @@ test('content pages use the homepage shell, routing section links back to Home',
   const home = read('index.html');
   const shell = (source, tag, className) =>
     source.match(new RegExp('<' + tag + ' class="' + className + '">[\\s\\S]*?<\\/' + tag + '>'))[0];
-  const normalized = block => block.replace(/ aria-current="page"| aria-controls="navLinks"/g, '')
+  const normalized = block => block.replace(/ aria-current="page"/g, '')
     .replace(/href="index\.html#/g, 'href="#');
   const icons = source => [...source.matchAll(/class="util-social-link"[^>]*>[\s\S]*?<\/svg>/g)].map(match => match[0]);
   for (const page of PAGES) {

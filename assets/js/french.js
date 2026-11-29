@@ -1,6 +1,6 @@
 // French translations of the existing site copy; model names and source PDFs stay unchanged.
 window.RS_FRENCH = {
-  'Cart':'Panier','About':'À propos','Catalogue':'Catalogue','Certificates':'Certificats','Explore':'Explorer','Follow us':'Suivez-nous',
+  'Language':'Langue','Controllers & Accessories':'Régulateurs et accessoires','Cart':'Panier','About':'À propos','Catalogue':'Catalogue','Certificates':'Certificats','Explore':'Explorer','Follow us':'Suivez-nous',
   '© 2026 Restar Solar. All rights reserved.':'© 2026 Restar Solar. Tous droits réservés.',
   'Talk to a person':'Parler à un conseiller','Ask about products, prices…':'Votre question sur nos produits…','Send':'Envoyer',
   'Home':'Accueil','Products':'Produits','Projects':'Projets','Download':'Télécharger','News':'Actualités','FAQ':'FAQ','Contact Us':'Contactez-nous','Country':'Pays','Menu':'Menu',

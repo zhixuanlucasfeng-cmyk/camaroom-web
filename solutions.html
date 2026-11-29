@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Solar &amp; Energy Storage Solutions | Restar Solar</title><meta name="description" content="Solar and energy storage applications and equipment from Restar Solar."><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="assets/css/storefront.css?v=20261129-shared"><link rel="stylesheet" href="assets/css/content-pages.css"><link rel="stylesheet" href="assets/css/site-shell.css">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Solar &amp; Energy Storage Solutions | Restar Solar</title><meta name="description" content="Solar and energy storage applications and equipment from Restar Solar."><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="assets/css/storefront.css?v=20261129-nav"><link rel="stylesheet" href="assets/css/content-pages.css"><link rel="stylesheet" href="assets/css/site-shell.css?v=20261129-nav-2">
 
 <link rel="stylesheet" href="assets/css/corporate.css">
 </head>
@@ -34,11 +34,10 @@
       </div>
     </div>
     <div class="util-right">
-      <div class="lang" data-storefront-language role="group" aria-label="Language">
-        <button data-lang="en" class="on">EN</button>
-        <button data-lang="fr">FR</button>
-        <button data-lang="ar">AR</button>
-      </div>
+      <select id="countrySel" class="nav-country" aria-label="Country"></select>
+      <select id="languageSel" data-storefront-language class="nav-language" aria-label="Language">
+        <option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option>
+      </select>
       <div class="util-social">
         <a class="util-social-link" id="utilWaSocial" style="background:#25D366" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-whatsapp"/></svg></a>
         <a class="util-social-link" style="background:#07C160" href="https://www.restarsolar.com/themes/simplebootx/picbanners/ewm.png" target="_blank" rel="noopener" aria-label="WeChat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wechat"/></svg></a>
@@ -55,28 +54,51 @@
     <a href="index.html#top" class="brand" aria-label="Restar Solar home">
       <img src="logo.webp" alt="Restar Solar" style="height:44px;width:auto;object-fit:contain;">
     </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="products.html" data-i18n="nav.products">Products</a>
-      <a href="solutions.html" aria-current="page" data-corporate="solutions">Solutions</a>
-      <a href="projects.html" data-i18n="nav.projects">Projects</a>
-      <a href="index.html#certs" data-corporate="quality">Quality &amp; certifications</a>
-      <a href="index.html#about" data-i18n="nav.about">About</a>
-      <a href="news.html" data-i18n="nav.news">News</a>
-      <details class="support-menu">
-        <summary data-corporate="support">Support</summary>
-        <div><a href="downloads.html" data-i18n="nav.download">Download</a>
-        <a href="faq.html" data-i18n="nav.faq">FAQ</a></div>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <details class="nav-group" name="restar-primary">
+        <summary data-corporate="navProducts">Products</summary>
+        <div class="nav-panel">
+        <a href="products.html" data-corporate="allProducts">All products</a>
+        <a href="products.html?category=panel" data-corporate="navPanels">Solar Panels</a>
+        <a href="products.html?category=battery" data-corporate="navBatteries">Batteries</a>
+        <a href="products.html?category=inverter" data-corporate="navInverters">Inverters</a>
+        <a href="products.html?category=ess" data-corporate="navStorage">Energy Storage Systems</a>
+        <a href="products.html?category=components" data-corporate="navComponents">Controllers &amp; Accessories</a>
+        </div>
       </details>
-      <a href="index.html#partners" data-corporate="partners">Partners</a>
-      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+      <details class="nav-group" name="restar-primary">
+        <summary data-corporate="navSolutions">Solutions</summary>
+        <div class="nav-panel">
+        <a href="solutions.html" aria-current="page" data-corporate="allSolutions">All solutions</a>
+        <a href="solutions.html#residential" data-corporate="navResidential">Residential Solar</a>
+        <a href="solutions.html#commercial" data-corporate="navCommercial">Commercial &amp; Industrial</a>
+        <a href="solutions.html#storage" data-corporate="navEnergy">Energy Storage</a>
+        <a href="solutions.html#off-grid" data-corporate="navOffGrid">Off-grid Solar</a>
+        <a href="solutions.html#pumping" data-corporate="navPumping">Solar Water Pumping</a>
+        <a href="solutions.html#lighting" data-corporate="navLighting">Solar Street Lighting</a>
+        </div>
+      </details>
+      <a href="projects.html" data-i18n="nav.projects">Projects</a>
+      <details class="nav-group" name="restar-primary">
+        <summary data-corporate="navCompany">Company</summary>
+        <div class="nav-panel">
+        <a href="index.html#about" data-corporate="navAbout">About Us</a>
+        <a href="index.html#certs" data-corporate="quality">Quality &amp; Certifications</a>
+        <a href="news.html" data-corporate="navNews">News</a>
+        </div>
+      </details>
+      <details class="nav-group" name="restar-primary">
+        <summary data-corporate="support">Support</summary>
+        <div class="nav-panel">
+        <a href="downloads.html" data-corporate="navDownloads">Downloads</a>
+        <a href="faq.html" data-corporate="navFAQ">FAQ</a>
+        <a href="index.html#partners" data-corporate="partners">Become a Partner</a>
+        </div>
+      </details>
     </nav>
     <div class="nav-right">
-      <select id="countrySel" class="nav-country" aria-label="Country"></select>
-      <a class="btn btn--sun" id="navWa" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
-        <span data-i18n="nav.whatsapp">WhatsApp</span>
-      </a>
-      <button class="burger" id="burger" aria-controls="navLinks" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a class="btn btn--dark nav-contact" href="contact.html" data-corporate="navContact">Contact Us</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -125,5 +147,5 @@
     </div>
   </div>
 </footer>
-  <script src="assets/js/countries.js"></script><script src="assets/js/french.js"></script><script src="assets/js/cart-checkout.js"></script><script src="assets/js/site-shell.js?v=20261129-shared"></script><script src="assets/js/content-pages.js?v=20261129-shared"></script>
-<script defer src="assets/js/corporate.js"></script></body></html>
+  <script src="assets/js/countries.js"></script><script src="assets/js/french.js?v=20261129-nav"></script><script src="assets/js/cart-checkout.js"></script><script src="assets/js/site-shell.js?v=20261129-nav"></script><script src="assets/js/content-pages.js?v=20261129-nav"></script>
+<script defer src="assets/js/corporate.js?v=20261129-nav"></script></body></html>
