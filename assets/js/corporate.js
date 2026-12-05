@@ -23,6 +23,8 @@
     navFAQ: ['FAQ', 'FAQ', 'الأسئلة الشائعة'],
     navContact: ['Contact Us', 'Nous contacter', 'اتصل بنا'],
     solutions: ['Solar & energy storage solutions', 'Solutions solaires et de stockage', 'حلول الطاقة الشمسية وتخزين الطاقة'],
+    solutionsIntro: ['Restar Solar supplies solar panels, batteries and inverters for homes, shops and businesses in Cameroon.', 'Restar Solar fournit des panneaux solaires, des batteries et des onduleurs pour les maisons, commerces et entreprises au Cameroun.', 'توفر Restar Solar الألواح الشمسية والبطاريات والعاكسات للمنازل والمتاجر والشركات في الكاميرون.'],
+    solutionsSizing: ['For a sizing estimate, tell us your city, which appliances you want to power and how many hours of backup you need.', 'Pour dimensionner votre installation, indiquez votre ville, les appareils à alimenter et l’autonomie souhaitée.', 'لتقدير حجم النظام، أخبرنا بمدينتك والأجهزة التي تريد تشغيلها وعدد ساعات التشغيل الاحتياطي المطلوبة.'],
     quality: ['Quality & certifications', 'Qualité et certifications', 'الجودة والشهادات'],
     support: ['Support', 'Assistance', 'الدعم'],
     featured: ['Featured projects', 'Projets à la une', 'مشاريع مختارة'],
@@ -124,6 +126,8 @@
     const lang = locale();
     const country = selectedCountry();
     const context = new URLSearchParams({ country, lang });
+    const enquiry = document.getElementById('solutions-enquiry');
+    if (enquiry) enquiry.href = 'contact.html?' + context + '#quote-form';
     const photo = sku => '<img src="assets/products/' + sku + '.jpg" alt="" loading="lazy" decoding="async">';
     if (solutionTeasers) solutionTeasers.innerHTML = solutions.map(([id, sku, , title]) =>
       '<a class="corporate-card solution-card" href="solutions.html?' + escape(context) + '#' + id + '">' +
